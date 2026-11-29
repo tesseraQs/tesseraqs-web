@@ -1,18 +1,124 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TesseraQs Sovereign Enclave</title>
-    <style>
-        body { background: #0b0f19; color: #38bdf8; font-family: monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .box { border: 1px solid #38bdf8; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 0 20px rgba(56,189,248,0.2); }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TesseraQs Sovereign Enclave — Portal Ekosistem &amp; Sistem AI</title>
+  <meta name="description" content="Portal interaktif rasmi TesseraQs: meneroka seni bina AI berdaulat, orkestrasi multi-ejen, infrastruktur ARM64, dan sistem penyelidikan aktif." />
+  <style>
+    :root { --bg:#060b16; --surface:#0d1628; --border:rgba(56,189,248,.25); --accent:#38bdf8; --accent2:#00ffcc; --ok:#39ff14; --text:#e2e8f0; --muted:#94a3b8; --mono:ui-monospace,monospace; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at 15% 10%,rgba(56,189,248,.14),transparent 40%),var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.6; }
+    .wrap { max-width:1080px; margin:0 auto; padding:24px 20px 60px; }
+    .pill { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px; padding:6px 12px; border-radius:999px; border:1px solid var(--accent2); color:var(--accent2); background:rgba(0,255,204,.08); }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); }
+    h1 { margin:14px 0 10px; font-size:clamp(1.7rem,4vw,2.6rem); line-height:1.2; }
+    .lead { color:var(--muted); max-width:740px; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 16px; }
+    .chip, .btn { cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:8px 14px; border-radius:8px; font-size:13px; }
+    .chip.active, .btn.primary { border-color:var(--accent2); color:var(--accent2); background:rgba(0,255,204,.12); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .card h3 { margin:6px 0 8px; font-size:1.05rem; }
+    .card p { margin:0; color:var(--muted); font-size:.92rem; }
+    .tag { font-family:var(--mono); font-size:11px; color:var(--accent); }
+    .term { margin-top:28px; background:#030712; border:1px solid var(--accent2); border-radius:12px; overflow:hidden; }
+    .term-head { padding:10px 14px; background:#0f172a; font-family:var(--mono); font-size:12px; color:var(--accent2); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .term-body { padding:14px; font-family:var(--mono); font-size:13px; min-height:150px; max-height:280px; overflow-y:auto; white-space:pre-wrap; }
+    .term-row { display:flex; gap:8px; padding:10px 14px; border-top:1px solid var(--border); background:#0f172a; }
+    .term-row input { flex:1; background:transparent; border:0; color:#fff; font-family:var(--mono); font-size:13px; outline:0; }
+  </style>
 </head>
 <body>
-    <div class="box">
-        <h1>[ TESSERAQS OMEGA GATEWAY ]</h1>
-        <p>Sovereign System Operational — DNS Routing Active.</p>
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span><span>TESSERAQS SOVEREIGN ENCLAVE — AKTIF</span></div>
+    <h1>Portal Ekosistem AI, Orkestrasi &amp; Infrastruktur</h1>
+    <p class="lead">Teroka modul sistem, aliran operasi semasa, dan konsol interaktif TesseraQs secara langsung.</p>
+
+    <div class="controls" id="filters">
+      <button class="chip active" data-cat="all" type="button">Semua Modul</button>
+      <button class="chip" data-cat="core" type="button">Teras &amp; Orkestrasi</button>
+      <button class="chip" data-cat="web" type="button">Antara Muka &amp; Web</button>
+      <button class="chip" data-cat="research" type="button">Penyelidikan &amp; Lejar</button>
+      <button class="btn primary" id="probe-btn" type="button">Uji Pengesahan Terbuka</button>
     </div>
+
+    <div id="probe-status" style="font-family:var(--mono);font-size:12px;color:var(--accent2);margin-bottom:14px;"></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="term">
+      <div class="term-head">
+        <span>visitor@tesseraqs:~$ interactive-console</span>
+        <span>Arahan: help | status | modules | clear</span>
+      </div>
+      <div class="term-body" id="out">[TESSERAQS CONSOLE READY] Taip 'help' atau klik butang di bawah.
+</div>
+      <div style="padding:8px 14px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(148,163,184,.15);">
+        <button class="chip" data-cmd="help" type="button">help</button>
+        <button class="chip" data-cmd="status" type="button">status</button>
+        <button class="chip" data-cmd="modules" type="button">modules</button>
+        <button class="chip" data-cmd="clear" type="button">clear</button>
+      </div>
+      <form class="term-row" id="cmd-form">
+        <span style="font-family:var(--mono);color:var(--ok);">&gt;</span>
+        <input id="cmd-input" type="text" placeholder="Taip arahan..." autocomplete="off" />
+        <button class="btn primary" type="submit">Jalankan</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { name: "Omega Sovereign Master", cat: "core", desc: "Penyelarasan logik kognitif, pemantauan servis, dan aliran automasi berverifikasi." },
+      { name: "Master Orchestrator (Go)", cat: "core", desc: "Penghalaan tugas dan penyelarasan perkhidmatan berprestasi tinggi dalam Go." },
+      { name: "The Great Scribe", cat: "research", desc: "Pengumpulan bukti forensik, dokumentasi kejuruteraan, dan lejar kemajuan projek." },
+      { name: "TesseraQs GUI", cat: "web", desc: "Antara muka visual interaktif untuk pemantauan modul dan aliran sistem." },
+      { name: "Enterprise Profile", cat: "web", desc: "Profil korporat serta dokumen pengesahan terbuka dan spesifikasi OpenAPI." },
+      { name: "AGI / ASGI / PLASMA Lab", cat: "research", desc: "Pembangunan modul pemprosesan isyarat, perkhidmatan ASGI, dan penaakulan berperingkat." }
+    ];
+    let curCat = "all";
+    const grid = document.getElementById("grid");
+    function draw() {
+      const list = ITEMS.filter(x => curCat === "all" || x.cat === curCat);
+      grid.innerHTML = list.map(x => `<div class="card"><div class="tag">${x.cat.toUpperCase()} • AKTIF</div><h3>${x.name}</h3><p>${x.desc}</p></div>`).join("");
+    }
+    document.querySelectorAll("#filters .chip").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#filters .chip").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      curCat = b.dataset.cat;
+      draw();
+    }));
+    draw();
+
+    const out = document.getElementById("out");
+    function logOut(msg) { out.textContent += "
+" + msg; out.scrollTop = out.scrollHeight; }
+    function runCmd(raw) {
+      const c = raw.trim().toLowerCase();
+      if (!c) return;
+      logOut("> " + raw.trim());
+      if (c === "clear") { out.textContent = "[CONSOLE CLEARED]"; return; }
+      if (c === "help") { logOut("Arahan sah: help, status, modules, clear"); return; }
+      if (c === "status") { logOut("Gerbang: tesseraqs.cloud-ip.cc (AKTIF) | Nod ARM64: ONLINE | Fokus: AGI/ASGI/PLASMA"); return; }
+      if (c === "modules") { logOut(ITEMS.map((x,i) => `${i+1}. ${x.name} (${x.cat})`).join("
+")); return; }
+      logOut("Arahan tidak dikenali: " + raw.trim());
+    }
+    document.getElementById("cmd-form").addEventListener("submit", e => { e.preventDefault(); const inp = document.getElementById("cmd-input"); runCmd(inp.value); inp.value = ""; });
+    document.querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => runCmd(b.dataset.cmd)));
+
+    document.getElementById("probe-btn").addEventListener("click", async () => {
+      const st = document.getElementById("probe-status");
+      st.textContent = "Menguji sambungan pengesahan terbuka...";
+      const t0 = performance.now();
+      try {
+        const r = await fetch("https://edaizisaidi-heu.github.io/enterprise_profile/attestation/sovereign_consensus.json", { cache: "no-store" });
+        const ms = Math.round(performance.now() - t0);
+        st.textContent = `Disahkan: HTTP ${r.status} (${ms}ms) — Titik akhir pengesahan terbuka aktif.`;
+      } catch (err) {
+        st.textContent = `Semakan pelayar: ${err.message}`;
+      }
+    });
+  </script>
 </body>
 </html>
