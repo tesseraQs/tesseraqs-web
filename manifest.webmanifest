@@ -1,0 +1,30 @@
+{
+  "name": "tesseraQs Sovereign Enclave",
+  "short_name": "tesseraQs",
+  "description": "Ekosistem Keselamatan Siber Berdaulat Malaysia — Teras ASGI, Model PLASMA, Matriks Wafq 3x3–369x369 & Pematuhan Akta 854 / PDPA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#040711",
+  "theme_color": "#050811",
+  "lang": "ms",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

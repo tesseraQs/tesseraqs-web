@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terma Perkhidmatan &amp; Tadbir Urus Pembatalan — tesseraQs</title>
+    <meta
+      name="description"
+      content="Terma perkhidmatan, prinsip tadbir urus T0–T4 boleh-balik, kawalan dwi-kelulusan dengan kuorum BFT >= 6/8, dan hak rayuan append-only dalam ekosistem tesseraQs."
+    />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/terms.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/logo.svg" alt="Logo tesseraQs" width="38" height="38" />
+          <span class="brand-text">
+            <span>tesseraQs</span>
+            <span class="brand-sub">Sovereign Enclave</span>
+          </span>
+        </a>
+        <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
+          <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
+          <a href="portal.html" data-ms="Portal" data-en="Portal">Portal</a>
+          <a href="docs.html" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
+          <a href="research.html" data-ms="Penyelidikan" data-en="Research">Penyelidikan</a>
+          <a href="security.html" data-ms="Keselamatan" data-en="Security">Keselamatan</a>
+          <a href="privacy.html" data-ms="Privasi" data-en="Privacy">Privasi</a>
+          <a href="terms.html" aria-current="page" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>GOVERNANCE &amp; REVOCATION CHARTER • BFT ≥ 6/8 • APPEND-ONLY WORM</span>
+          </div>
+          <h1
+            class="gradient-text"
+            data-ms="Terma Perkhidmatan &amp; Tadbir Urus Pembatalan"
+            data-en="Terms of Service &amp; Revocation Governance"
+          >
+            Terma Perkhidmatan &amp; Tadbir Urus Pembatalan
+          </h1>
+          <p class="lead">
+            Semua tindakan pembendungan keselamatan dalam ekosistem tesseraQs membezakan antara tindak balas awal boleh-balik (T0–T4)
+            dengan kesimpulan forensik muktamad. Pembendungan boleh berlaku pantas; sabitan kekal dan pendedahan awam tidak boleh.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid-2">
+            <article class="card">
+              <span class="mono-tag cyan">KAWALAN DWI-KELULUSAN &amp; BFT</span>
+              <h3>Pembatalan Kekal Berpagar Kuorum</h3>
+              <p>
+                Penggantungan atau kuarantin sementara boleh dilaksanakan secara automatik untuk mengurangkan risiko segera, tetapi
+                pembatalan kekal (<code>REVOKED</code>) memerlukan sekurang-kurangnya dua pelulus unik yang sah, rujukan bukti SHA-256
+                yang tidak kosong, serta persetujuan kuorum BFT Hamalatul ‘Arsh <strong>&ge; 6/8 nod</strong>.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag">HAK RAYUAN &amp; PEMULIHAN</span>
+              <h3>Rekod Append-Only Tanpa Padam Sejarah</h3>
+              <p>
+                Mana-mana pihak terkesan berhak mengemukakan bukti balas untuk semakan status <code>APPEALED</code> dan pemulihan
+                <code>RESTORED</code>. Setiap peristiwa rayuan direkodkan sebagai entri baharu dalam lejar WORM LuhMahfuz tanpa memadam
+                atau mengubah suai sejarah keputusan asal.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag violet">PENDEDAHAN AWAM &amp; KAWALAN KUASA</span>
+              <h3>Label Teknikal Neutral</h3>
+              <p>
+                Platform tidak boleh melabel individu atau organisasi sebagai penjenayah secara awam hanya berdasarkan skor automatik.
+                Suapan awam mengehadkan istilah kepada petunjuk teknikal seperti <code>credential_revoked</code>, <code>under_review</code>,
+                atau <code>provenance_disputed</code>. Pengendali sistem tertakluk kepada audit yang sama.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag amber">PEMILIKAN &amp; PENAFIAN KEJURUTERAAN</span>
+              <h3>Hak Cipta &amp; Had Tanggungjawab</h3>
+              <p>
+                Ekosistem <code>tesseraQs / The Great Scribe</code> dimiliki oleh <strong>tesseraQs</strong> (Pengasas: Aizisaidi Bin Abdul
+                Aziz / TSA Ed). Semua output pemetaan undang-undang dan penilaian ancaman adalah panduan sokongan kejuruteraan serta bukan
+                nasihat guaman rasmi atau pengganti pengauditan pihak ketiga.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top:0;border-top:0;">
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>
+            <a href="index.html">Utama</a> ·
+            <a href="privacy.html">Privasi</a> ·
+            <a href="security.html">Keselamatan</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/site.js"></script>
+  </body>
+</html>

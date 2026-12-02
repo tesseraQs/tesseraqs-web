@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dasar Keselamatan, RFC 9116 &amp; Sijil Root CA — tesseraQs</title>
+    <meta
+      name="description"
+      content="Polisi keselamatan rasmi tesseraQs: pematuhan RFC 9116 (security.txt &amp; security.json), sijil X.509 Root CA RSA-4096, bukti ZKP Teluk Intan Node, dan sekatan anti-latihan AI."
+    />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/security.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/logo.svg" alt="Logo tesseraQs" width="38" height="38" />
+          <span class="brand-text">
+            <span>tesseraQs</span>
+            <span class="brand-sub">Sovereign Enclave</span>
+          </span>
+        </a>
+        <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
+          <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
+          <a href="portal.html" data-ms="Portal" data-en="Portal">Portal</a>
+          <a href="docs.html" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
+          <a href="research.html" data-ms="Penyelidikan" data-en="Research">Penyelidikan</a>
+          <a href="security.html" aria-current="page" data-ms="Keselamatan" data-en="Security">Keselamatan</a>
+          <a href="privacy.html" data-ms="Privasi" data-en="Privacy">Privasi</a>
+          <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>RFC 9116 SECURITY POLICY • ROOT CA RSA-4096 • ANTI-AI SHIELD</span>
+          </div>
+          <h1
+            class="gradient-text"
+            data-ms="Dasar Keselamatan, Pendedahan Kerentanan &amp; Attestasi"
+            data-en="Security Policy, Vulnerability Disclosure &amp; Attestation"
+          >
+            Dasar Keselamatan, Pendedahan Kerentanan &amp; Attestasi
+          </h1>
+          <p class="lead">
+            Komitmen keselamatan kejuruteraan tesseraQs Sovereign Labs merangkumi pendedahan terkoordinasi RFC 9116, perlindungan
+            anti-replay HMAC-SHA256, dasar sifar rahsia dalam repositori awam, dan pengasingan baca-sahaja bagi artifak berisiko.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid-2">
+            <article class="card">
+              <span class="mono-tag">RFC 9116 • PENDEDAHAN TERKOORDINASI</span>
+              <h3>Pelaporan Kerentanan Keselamatan</h3>
+              <ul>
+                <li><strong>E-mel Rasmi:</strong> <code>security@tesseraqs.cloud-ip.cc</code></li>
+                <li><strong>Bahasa Pilihan:</strong> Bahasa Melayu (<code>ms</code>), English (<code>en</code>)</li>
+                <li><strong>Fail Standard:</strong> <a href=".well-known/security.txt">/.well-known/security.txt</a> &amp; <a href="attestation/security.json">/attestation/security.json</a></li>
+                <li><strong>Bukti Konsensus Nod:</strong> <a href="attestation/sovereign_consensus.json">/attestation/sovereign_consensus.json</a></li>
+              </ul>
+              <p style="margin-top:0.75rem;">
+                Penyelidik keselamatan digalakkan melapor penemuan secara terkoordinasi dengan perincian pembiakan isu tanpa mengeksploitasi
+                data pengguna sebenar atau mencetuskan penafian perkhidmatan.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag cyan">PUNCA KEPERCAYAAN &amp; ANTI-REPLAY</span>
+              <h3>Sijil Root CA X.509 &amp; Pengesahan Permintaan</h3>
+              <ul>
+                <li><strong>Sijil Root CA:</strong> <code>CN=TesseraQS Root CA, O=Omega Sovereign Labs, OU=TesseraQS Security, L=Teluk Intan, ST=Perak, C=MY</code></li>
+                <li><strong>Tempoh Sah Sijil:</strong> 2026-11-05 hingga 2036-11-02 (RSA-4096) — <a href="ca.crt" download>Muat turun ca.crt</a></li>
+                <li><strong>Pengepala Anti-Replay C2:</strong> <code>X-Sovereign-Signature</code> (HMAC-SHA256), <code>X-Sovereign-Timestamp</code> (tetingkap 300s), dan <code>X-Sovereign-Nonce</code>.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag violet">SEKATAN PENGUTIP LATIHAN AI</span>
+              <h3>Polisi Anti-Scraping &amp; Air-Gap Web</h3>
+              <p>
+                <code>robots.txt</code> membenarkan pengindeksan carian umum yang patuh RFC 9309 sambil menyekat pengutip latihan model pihak
+                ketiga (<code>GPTBot</code>, <code>CCBot</code>, <code>ClaudeBot</code>, <code>Bytespider</code>, dll.). Portal web ini juga
+                sifar pergantungan CDN luaran untuk keserasian persekitaran terasing.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag amber">VERIFIKASI FORENSIK TERUS</span>
+              <h3>Ujian Pengesahan Dari Terminal</h3>
+              <div class="pre-wrap">
+                <pre id="sec-verify-cmd">curl -fsSL https://tesseraqs.cloud-ip.cc/verify_defense.sh | sh
+# atau menggunakan tessera_cli.py:
+python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc</pre>
+                <button type="button" class="copy-btn" data-copy-target="#sec-verify-cmd">Salin</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top:0;border-top:0;">
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>
+            <a href="index.html">Utama</a> ·
+            <a href="privacy.html">Privasi</a> ·
+            <a href="terms.html">Tadbir Urus</a> ·
+            <a href=".well-known/security.txt">security.txt</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/site.js"></script>
+  </body>
+</html>

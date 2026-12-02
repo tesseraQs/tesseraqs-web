@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="tq-grad" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="tq-core" x1="40" y1="36" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="tq-bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#131c36"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#tq-bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="url(#tq-grad)" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Outer hexagonal Sovereign T & Q frame -->
+  <path d="M24 34H58L52 46H43V84L33 76V46H24V34Z" fill="url(#tq-grad)" opacity="0.95"/>
+  <path d="M64 22L102 44V84L88 92L104 106H88L76 96L64 103L42 90V78L64 90L91 75V51L64 35L53 41L47 31L64 22Z" fill="url(#tq-grad)" opacity="0.95"/>
+  <!-- Inner Tesseract Hypercube -->
+  <polygon points="64,42 84,53 84,75 64,86 44,75 44,53" stroke="url(#tq-core)" stroke-width="2.4" fill="#22d3ee" fill-opacity="0.08"/>
+  <polygon points="64,51 76,58 76,70 64,77 52,70 52,58" stroke="#e0f2fe" stroke-width="1.8" fill="#6366f1" fill-opacity="0.18"/>
+  <line x1="64" y1="42" x2="64" y2="51" stroke="#67e8f9" stroke-width="1.8"/>
+  <line x1="84" y1="53" x2="76" y2="58" stroke="#67e8f9" stroke-width="1.8"/>
+  <line x1="84" y1="75" x2="76" y2="70" stroke="#c084fc" stroke-width="1.8"/>
+  <line x1="64" y1="86" x2="64" y2="77" stroke="#c084fc" stroke-width="1.8"/>
+  <line x1="44" y1="75" x2="52" y2="70" stroke="#67e8f9" stroke-width="1.8"/>
+  <line x1="44" y1="53" x2="52" y2="58" stroke="#67e8f9" stroke-width="1.8"/>
+  <circle cx="64" cy="64" r="3.5" fill="#ffffff"/>
+</svg>

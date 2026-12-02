@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Pembangun &amp; Infrastruktur — tesseraQs Sovereign Enclave</title>
+    <meta
+      name="description"
+      content="Panduan pembangun ekosistem tesseraQs: seni bina monorepo ASGI/PLASMA, Command Center React/Vite, Antigravity Bridge, Scribe-Go, Termux ARM64, dan pelan hala tuju Fasa 0–10."
+    />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/portal.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/logo.svg" alt="Logo tesseraQs" width="38" height="38" />
+          <span class="brand-text">
+            <span>tesseraQs</span>
+            <span class="brand-sub">Sovereign Enclave</span>
+          </span>
+        </a>
+        <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
+          <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
+          <a href="portal.html" aria-current="page" data-ms="Portal" data-en="Portal">Portal</a>
+          <a href="docs.html" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
+          <a href="research.html" data-ms="Penyelidikan" data-en="Research">Penyelidikan</a>
+          <a href="security.html" data-ms="Keselamatan" data-en="Security">Keselamatan</a>
+          <a href="privacy.html" data-ms="Privasi" data-en="Privacy">Privasi</a>
+          <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>DEVELOPER PORTAL • MONOREPO &amp; EDGE INFRASTRUCTURE</span>
+          </div>
+          <h1
+            class="gradient-text"
+            data-ms="Portal Pembangun, Orkestrasi Monorepo &amp; Nod Pinggir ARM64"
+            data-en="Developer Portal, Monorepo Orchestration &amp; ARM64 Edge Nodes"
+          >
+            Portal Pembangun, Orkestrasi Monorepo &amp; Nod Pinggir ARM64
+          </h1>
+          <p class="lead">
+            Rujukan kejuruteraan rasmi untuk memulakan himpunan perkhidmatan berdaulat tesseraQs secara tempatan, menyambungkan penyesuai
+            Google Antigravity / Gemini 2.5, mengurus CLI C2 Teluk Intan, dan menjejaki pelan pengeluaran Fasa 0–10.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="docs.html">Teroka 43 Endpoint API</a>
+            <a class="btn btn-secondary" href="openapi.json">Muat Turun openapi.json</a>
+            <a class="btn btn-secondary" href="index.html#makmal">Buka Makmal Pelayar</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">01 • TOPOLOGI PERKHIDMATAN TEMPATAN</div>
+              <h2 class="section-title">Peta Port &amp; Struktur Monorepo</h2>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:1.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Perkhidmatan</th>
+                  <th>Laluan Monorepo</th>
+                  <th>Port Tempatan</th>
+                  <th>Teknologi &amp; Peranan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PLASMA / ASGI Core</strong></td>
+                  <td><code>services/asgi-core/</code></td>
+                  <td><code>http://127.0.0.1:8000</code></td>
+                  <td>Python 3.13 stdlib • 34+ endpoint HTTP/JSON/SSE, Wafq, OmegaShield, SQLite WORM &amp; FTS5.</td>
+                </tr>
+                <tr>
+                  <td><strong>Command Center GUI</strong></td>
+                  <td><code>apps/command-center/</code></td>
+                  <td><code>http://127.0.0.1:3000</code></td>
+                  <td>React + Vite + Tailwind + TypeScript • Konsol visual Wafq, CyberLegal, AutoHealer &amp; Graph.</td>
+                </tr>
+                <tr>
+                  <td><strong>Antigravity Bridge</strong></td>
+                  <td><code>services/antigravity-bridge/</code></td>
+                  <td><code>http://127.0.0.1:8010</code></td>
+                  <td>Google Antigravity SDK + Gemini 2.5 Flash/Pro • Alatan hibrid terkawal had giliran.</td>
+                </tr>
+                <tr>
+                  <td><strong>Go Knowledge Scribe</strong></td>
+                  <td><code>services/scribe-go/</code></td>
+                  <td><code>http://127.0.0.1:8080</code></td>
+                  <td>Go 1.22 • Carian leksikal BM25 &amp; pakej konteks berlabel epistemik L0–L5.</td>
+                </tr>
+                <tr>
+                  <td><strong>OMEGA C2 Edge Listener</strong></td>
+                  <td><code>c2_listener.py</code></td>
+                  <td><code>http://127.0.0.1:5000</code></td>
+                  <td>Teluk Intan ARM64 Node • Telemetri HMAC-SHA256, anti-replay &amp; Prometheus <code>/metrics</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sovereign Enclave Portal</strong></td>
+                  <td><code>tesseraqs.cloud-ip.cc</code></td>
+                  <td><code>HTTPS :443</code></td>
+                  <td>Portal awam statik berdaulat, makmal interaktif, OpenAPI &amp; attestasi RFC 9116.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <span class="mono-tag cyan">PELANCAR BERSEPADU WINDOWS / POWERSHELL</span>
+              <h3>Mula Pantas &amp; Ujian Automatik</h3>
+              <div class="pre-wrap">
+                <pre id="ps-quickstart"># 1. Salin konfigurasi persekitaran (jangan commit .env)
+copy .env.example .env
+
+# 2. Jalankan 44 ujian Python + semakan teras TypeScript
+.\start_ecosystem.ps1 -TestOnly
+
+# 3. Lancarkan PLASMA Backend (:8000) + Command Center (:3000)
+.\start_ecosystem.ps1
+
+# 4. Pilihan: Lancarkan bersama Antigravity Bridge (:8010)
+.\start_ecosystem.ps1 -WithBridge</pre>
+                <button type="button" class="copy-btn" data-copy-target="#ps-quickstart">Salin</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag violet">CLI KEDAULATAN (TESSERA_CLI.PY)</span>
+              <h3>Arahan Pengurusan Nod &amp; Audit Jauh</h3>
+              <div class="pre-wrap">
+                <pre id="cli-quickstart"># Semak kesihatan dan readiness nod C2
+python3 tessera_cli.py health --detailed
+python3 tessera_cli.py ready
+
+# Ambil metrik Prometheus atau JSON
+python3 tessera_cli.py metrics --format prometheus
+
+# Sahkan attestasi langsung domain pengeluaran
+python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc
+
+# Atau jalankan skrip bash audit forensik
+sh verify_defense.sh</pre>
+                <button type="button" class="copy-btn" data-copy-target="#cli-quickstart">Salin</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">02 • SENI BINA HIBRID ANTIGRAVITY &amp; TERMUX EDGE</div>
+              <h2 class="section-title">Integrasi Gemini Terkawal &amp; Rangkaian Pinggir POSIX</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <span class="mono-tag">INTEGRASI ANTIGRAVITY + GEMINI</span>
+              <h3>Prinsip Konteks Terbatas (Phase 8)</h3>
+              <ul>
+                <li><strong>Tiada Rahsia dalam Kod Klien:</strong> Kunci <code>GEMINI_API_KEY</code> dan <code>SOVEREIGN_MASTER_KEY</code> dimuatkan hanya melalui persekitaran pelayan.</li>
+                <li><strong>Konteks Berpagar:</strong> Aplikasi mengambil sumber berlabel L0–L5 melalui <code>GET /v1/knowledge/context?q=...</code> sebelum sintesis oleh model.</li>
+                <li><strong>Pengasingan Autonomi:</strong> Sembang pantas dipisahkan daripada kitaran <code>Agent -&gt; Conversation.chat()</code> dan penstriman SSE <code>/api/orchestrate/stream</code>.</li>
+                <li><strong>Had Belanjawan:</strong> Penguatkuasaan had giliran maksimum (<code>maxTurns</code>) dan tangkapan pengecualian kuota/sambungan.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag cyan">NOD PINGGIR TERMUX ARM64 POSIX</span>
+              <h3>Rantaian Alatan Tanpa NDK</h3>
+              <ul>
+                <li><code>install_depin_termux.sh</code> — Pemasangan toolchain penuh Clang, Rust, Go 1.22, Python &amp; Uvicorn ASGI di peranti mudah alih ARM64.</li>
+                <li><code>fix_termux.sh</code> — Pintasan ralat binaan natif <code>node-gyp</code> tanpa NDK menggunakan <code>--ignore-scripts</code>.</li>
+                <li><code>termux_fallback_resolver.sh</code> — Runner CI/CD tempatan autonomi yang menjalankan ujian Python/Go sebelum merge <code>--no-ff</code>.</li>
+                <li><code>gemini_termux.py</code> — Klien REST tulen berasaskan pustaka standard <code>urllib.request</code> tanpa pergantungan berat.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">03 • PELAN HALA TUJU PELAKSANAAN</div>
+              <h2 class="section-title">Penjejak Fasa Kejuruteraan (Fasa 0 – Fasa 10)</h2>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fasa</th>
+                  <th>Skop &amp; Serahan Utama</th>
+                  <th>Tahap Semasa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Fasa 0</strong></td><td>Piagam, matriks kuasa keputusan, dasar privasi, rayuan &amp; tindakan kecemasan.</td><td><span class="mono-tag">L1 • TERSEDIA</span></td></tr>
+                <tr><td><strong>Fasa 1</strong></td><td>Asas Provenance: manifes artifak SHA-256, cap masa dipercayai &amp; metadata L0–L5.</td><td><span class="mono-tag cyan">L2 • TERUJI</span></td></tr>
+                <tr><td><strong>Fasa 2</strong></td><td>Perkhidmatan Pengetahuan: FTS5 SQLite / Go BM25, <code>/v1/knowledge/context</code> &amp; log audit.</td><td><span class="mono-tag cyan">L2 • TERUJI</span></td></tr>
+                <tr><td><strong>Fasa 3</strong></td><td>Kuarantin baca-sahaja lampiran, semakan magic-bytes, pengimbas statik &amp; ekstrak IOC.</td><td><span class="mono-tag cyan">L2 • TERUJI</span></td></tr>
+                <tr><td><strong>Fasa 4</strong></td><td>Kitaran hayat identiti (<code>ACTIVE..RESTORED</code>), dwi-kawalan pembatalan &amp; kuorum BFT.</td><td><span class="mono-tag cyan">L2 • TERUJI</span></td></tr>
+                <tr><td><strong>Fasa 5</strong></td><td>Enjin Keputusan Adaptif T0–T4 mengasingkan kejadian, impak, atribusi &amp; fakta tidak pasti.</td><td><span class="mono-tag cyan">L2 • TERUJI</span></td></tr>
+                <tr><td><strong>Fasa 6</strong></td><td>Ketelusan &amp; Audit: lejar rantai SHA-256 LuhMahfuz + pengesahan integriti bebas.</td><td><span class="mono-tag cyan">L2 • TERUJI</span></td></tr>
+                <tr><td><strong>Fasa 7–8</strong></td><td>Kawalan alat MCP/A2A berhad bajet + integrasi Gemini konteks terhad.</td><td><span class="mono-tag">L1–L2 • AKTIF</span></td></tr>
+                <tr><td><strong>Fasa 9–10</strong></td><td>Ujian fuzzing/penetrasi bebas, integrasi HSM/KMS penuh &amp; pengeluaran terkawal.</td><td><span class="mono-tag amber">L4–L5 • PINTU AUDIT</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top:0;border-top:0;">
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>
+            <a href="index.html">Utama</a> ·
+            <a href="docs.html">API &amp; OpenAPI</a> ·
+            <a href="research.html">Penyelidikan</a> ·
+            <a href="security.html">Keselamatan</a> ·
+            <a href="privacy.html">Privasi</a> ·
+            <a href="terms.html">Tadbir Urus</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/site.js"></script>
+  </body>
+</html>

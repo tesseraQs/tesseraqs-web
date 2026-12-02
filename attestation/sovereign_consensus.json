@@ -1,0 +1,37 @@
+{
+  "timestamp": 1796199000.0,
+  "updated_at_utc": "2026-12-02T08:10:00Z",
+  "node": "Teluk Intan Operational Base",
+  "domain": "tesseraqs.cloud-ip.cc",
+  "tls_version": "TLS 1.3",
+  "zkp_enforced": true,
+  "bft_quorum": {
+    "protocol": "Hamalatul Arsh 8-Node BFT",
+    "total_nodes": 8,
+    "threshold": 6
+  },
+  "epistemic_charter": "DOC-ARCH-EPISTEMIC-CHARTER-2026",
+  "records": [
+    {
+      "role": "Chief Technology Officer (CTO)",
+      "sender": "Auditor Teknikal",
+      "zkp_status": "TRUE (LOCAL-AUTONOMOUS)",
+      "epistemic_level": "L2",
+      "resolution": "[RESOLUSI KEDAULATAN AUTONOMI TEMPATAN — TELUK INTAN NODE]\nMasa Sah: 2026-12-02 16:10:00 +0800\nPeranan AI: Chief Technology Officer (CTO)\nStatus Kriptografi: DISAHKAN VIA LITAR ZKP (corporate_auth)\nKetetapan: Mengesahkan kedaulatan senibina teknikal tesseraQs ASGI & PLASMA Core, simetri Wafq 3x3-369x369, penguatkuasaan Air-Gap web, dan kesiapsiagaan telemetri C2."
+    },
+    {
+      "role": "Corporate Secretary & Legal",
+      "sender": "Penasihat Undang-Undang",
+      "zkp_status": "TRUE (LOCAL-AUTONOMOUS)",
+      "epistemic_level": "L1",
+      "resolution": "[RESOLUSI KEDAULATAN AUTONOMI TEMPATAN — TELUK INTAN NODE]\nMasa Sah: 2026-12-02 16:10:00 +0800\nPeranan AI: Corporate Secretary & Legal\nStatus Kriptografi: DISAHKAN VIA LITAR ZKP (corporate_auth)\nKetetapan: Pematuhan dasar keselamatan RFC 9116, perlindungan data minimum selaras PDPA 2010 [Akta 709] & Pindaan [Akta A1727], serta penjajaran notifikasi Akta Keselamatan Siber 2024 [Akta 854]."
+    },
+    {
+      "role": "The Great Scribe",
+      "sender": "Pencatat Kedaulatan",
+      "zkp_status": "TRUE (LOCAL-AUTONOMOUS)",
+      "epistemic_level": "L2",
+      "resolution": "[RESOLUSI KEDAULATAN AUTONOMI TEMPATAN — TELUK INTAN NODE]\nMasa Sah: 2026-12-02 16:10:00 +0800\nPeranan AI: The Great Scribe\nStatus Kriptografi: DISAHKAN VIA LITAR ZKP (corporate_auth)\nKetetapan: Rekod telemetri, rantai hash SHA-256 LuhMahfuz, dwi-saluran audit Kiram Katibin (Raqib & Atid), serta piagam ketelusan epistemik L0-L5 didokumenkan secara append-only."
+    }
+  ]
+}

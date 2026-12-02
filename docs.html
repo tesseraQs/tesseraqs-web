@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokumentasi API &amp; Penjelajah OpenAPI 3.1 — tesseraQs</title>
+    <meta
+      name="description"
+      content="Rujukan interaktif 42+ endpoint API ekosistem tesseraQs: PLASMA ASGI Core (:8000), Scribe-Go (:8080), dan Teluk Intan C2 Listener (:5000) dengan spesifikasi OpenAPI 3.1.0."
+    />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/docs.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="assets/logo.svg" alt="Logo tesseraQs" width="38" height="38" />
+          <span class="brand-text">
+            <span>tesseraQs</span>
+            <span class="brand-sub">Sovereign Enclave</span>
+          </span>
+        </a>
+        <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
+          <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
+          <a href="portal.html" data-ms="Portal" data-en="Portal">Portal</a>
+          <a href="docs.html" aria-current="page" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
+          <a href="research.html" data-ms="Penyelidikan" data-en="Research">Penyelidikan</a>
+          <a href="security.html" data-ms="Keselamatan" data-en="Security">Keselamatan</a>
+          <a href="privacy.html" data-ms="Privasi" data-en="Privacy">Privasi</a>
+          <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>OPENAPI 3.1.0 • PLASMA ASGI + SCRIBE-GO + C2 TELEMETRY</span>
+          </div>
+          <h1
+            class="gradient-text"
+            data-ms="Dokumentasi API Bersepadu &amp; Penjelajah OpenAPI 3.1"
+            data-en="Unified API Documentation &amp; OpenAPI 3.1 Explorer"
+          >
+            Dokumentasi API Bersepadu &amp; Penjelajah OpenAPI 3.1
+          </h1>
+          <p class="lead">
+            Senarai lengkap endpoint HTTP/JSON/SSE bagi teras PLASMA ASGI (<code>:8000</code>), Go Knowledge Scribe (<code>:8080</code>)
+            dan Teluk Intan C2 Listener (<code>:5000</code>) bersama contoh arahan <code>curl</code> sedia salin.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="openapi.json">Muat Turun openapi.json</a>
+            <a class="btn btn-secondary" href="portal.html">Panduan Mula Pantas</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="toolbar">
+            <div id="api-filter-chips" class="chip-group" role="group" aria-label="Tapis Endpoint API">
+              <button type="button" class="chip active" data-api-group="all">Semua</button>
+              <button type="button" class="chip" data-api-group="core">Teras &amp; Wafq</button>
+              <button type="button" class="chip" data-api-group="defense">Keselamatan &amp; Intel</button>
+              <button type="button" class="chip" data-api-group="governance">Tadbir Urus &amp; Akta 854</button>
+              <button type="button" class="chip" data-api-group="knowledge">KnowledgeVault &amp; Scribe</button>
+              <button type="button" class="chip" data-api-group="agents">Ejen Lanjutan</button>
+              <button type="button" class="chip" data-api-group="c2">C2 Bridge (:5000)</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <span id="api-count-badge" class="mono-tag cyan">42 Endpoint</span>
+              <input id="api-search-input" type="search" class="search-input" placeholder="Cari laluan /api/..." aria-label="Cari endpoint API" />
+            </div>
+          </div>
+
+          <div id="api-endpoint-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top:0;border-top:0;">
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>
+            <a href="index.html">Utama</a> ·
+            <a href="portal.html">Portal Pembangun</a> ·
+            <a href="openapi.json">openapi.json</a> ·
+            <a href="security.html">Keselamatan</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/site.js"></script>
+    <script src="js/docs.js"></script>
+  </body>
+</html>
