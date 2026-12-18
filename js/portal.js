@@ -319,6 +319,20 @@
       labTab: 'tab-console',
     },
     {
+      id: 'antigravity-android',
+      name: 'Antigravity Android IDE v2.0 (Mobile & DeX)',
+      cat: 'core',
+      level: 'L2 • Kotlin & Compose',
+      endpoint: 'APK • /api/bridge/stream & Direct SSE',
+      summary: 'IDE Mudah Alih & Ruang Kerja Ejen AI Autonomi Berbilang Langkah untuk Android (setaraf Antigravity Windows) dengan 10 alatan fail/kod, Brain Artifacts Proceed Gate, Studio 4K/Video, dan Local-First Outbox.',
+      details: [
+        'Menyokong arahan slash (/goal, /plan, /review, /test, /subagent), editor kod dwi-lajur JetBrains Mono, carian grep, dan konsol diagnostik sandboks.',
+        'Sifar kunci keras (ApiKeyVault .env + BYOK DataStore) dengan penghalaan 3-lapisan: Firebase AI Logic, Sovereign Bridge (:8010), dan Direct Gemini REST SSE.',
+        'Diuji dengan JUnit + Robolectric dan peraturan keselamatan Cloud Firestore 7-koleksi.',
+      ],
+      labTab: 'tab-console',
+    },
+    {
       id: 'cyber-intel-swarm',
       name: 'Kawanan Ejen Forensik, OSINT & ThreatIntel',
       cat: 'defense',
