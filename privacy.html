@@ -29,6 +29,7 @@
         </a>
         <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
           <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#ketersambungan" data-ms="Mesh" data-en="Mesh">Mesh</a>
           <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
           <a href="portal.html" data-ms="Portal" data-en="Portal">Portal</a>
           <a href="docs.html" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
@@ -38,6 +39,7 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
           <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
@@ -90,12 +92,17 @@
 
             <article class="card">
               <span class="mono-tag">PEMPROSESAN PELAYAR TEMPATAN</span>
-              <h3>Makmal Interaktif Tanpa Penghantaran Luar</h3>
+              <h3>Makmal Interaktif &amp; Storan Pelayar Minimum</h3>
               <p>
-                Semua input yang dimasukkan ke dalam Makmal Wafq, OmegaShield CMID, Penyahaktif IOC (Defanger), Kalkulator Akta Siber dan
-                Lejar SHA-256 pada portal web ini diproses 100% di dalam memori pelayar anda sendiri. Hanya keutamaan pilihan bahasa
-                (<code>tesseraqs_lang</code>) disimpan dalam <code>localStorage</code>.
+                Semua input yang dimasukkan ke dalam Makmal 7-dalam-1 (Wafq, OmegaShield CMID, Penyahaktif IOC, Kalkulator Akta Siber,
+                Lejar SHA-256 &amp; BFT, Algebra Hiperkompleks 4D/8D &amp; Sumpah LTL, serta Konsol Terminal) diproses 100% di dalam memori
+                pelayar anda sendiri tanpa penghantaran ke pihak ketiga.
               </p>
+              <ul>
+                <li><strong><code>localStorage</code>:</strong> Hanya menyimpan pilihan bahasa antaramuka (<code>tesseraqs_lang</code>) dan konfigurasi titik akhir nod Hab Ketersambungan Mesh (<code>tesseraqs_mesh_config_v4</code>).</li>
+                <li><strong><code>sessionStorage</code> (Efemeral):</strong> Token <code>Bearer</code> pengendali pilihan disimpan <strong>HANYA</strong> dalam <code>sessionStorage</code> (<code>tesseraqs_bearer_token</code>) — dipadam automatik apabila tab ditutup dan tidak pernah dihantar kepada pihak ketiga.</li>
+                <li><strong>Penjajaran Privasi BNM RMiT:</strong> Prinsip minimum data, sifar penjejakan pihak ketiga, dan kawalan storan kelayakan efemeral ini diselaraskan dengan rangka kerja pengurusan risiko teknologi <strong>BNM RMiT</strong> (Risk Management in Technology).</li>
+              </ul>
             </article>
 
             <article class="card">
@@ -125,6 +132,7 @@
     </footer>
 
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
   </body>
 </html>

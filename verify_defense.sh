@@ -23,6 +23,9 @@ curl -sL --max-time 10 "https://tesseraqs.cloud-ip.cc/robots.txt" | grep -A 4 "S
 printf "\n[+] 4. Mengesahkan Sijil Kedaulatan Digital (Root CA RSA-4096)...\n"
 curl -sL --max-time 10 "https://tesseraqs.cloud-ip.cc/ca.crt" | grep -E "BEGIN CERTIFICATE|END CERTIFICATE" || true
 
+printf "\n[+] 5. Mengesahkan Manifes Persekutuan Ekosistem (ecosystem_manifest.json)...\n"
+curl -sL --max-time 10 "https://tesseraqs.cloud-ip.cc/attestation/ecosystem_manifest.json" | grep -E '"schema_version"|"canonical_portal"' || true
+
 echo ""
 echo "================================================================="
 echo "BUKTI FORENSIK SELESAI: Pengesahan Titik Akhir Aktif."

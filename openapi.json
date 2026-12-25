@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "tesseraQs Sovereign Ecosystem — Unified ASGI/PLASMA & C2 API",
-    "description": "Spesifikasi OpenAPI 3.1.0 bersepadu bagi ekosistem tesseraQs: menggabungkan teras Python ASGI/PLASMA (:8000), OMEGA C2 Telemetry Bridge (:5000), Go Knowledge Scribe (:8080), dan titik akhir pengesahan awam tesseraqs.cloud-ip.cc.",
-    "version": "3.4.0",
+    "title": "tesseraQs Sovereign Ecosystem — Unified ALIF v4.0, PLASMA ASGI, Bridge, Scribe & C2 API",
+    "description": "Spesifikasi OpenAPI 3.1.0 bersepadu bagi keseluruhan ekosistem tesseraQs: menggabungkan ALIF OMEGA-SOVEREIGN v4.0 ASGI Gateway (:8000 /api/v1/*), PLASMA ASGI Sovereign Core (:8000 /api/*), Antigravity + Gemini Hybrid Bridge (:8010), The Great Scribe Go (:8080), QuantumAI Organisation, OMEGA C2 Edge Telemetry (:5000), dan titik akhir pengesahan awam tesseraqs.cloud-ip.cc.",
+    "version": "4.0.0",
     "contact": {
       "name": "Omega Sovereign Labs Security Team",
       "email": "security@tesseraqs.cloud-ip.cc",
@@ -16,20 +16,24 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:8000",
-      "description": "Local PLASMA / ASGI Sovereign Core"
+      "url": "https://tesseraqs.cloud-ip.cc",
+      "description": "Production Sovereign Enclave Portal & Attestation Mesh"
     },
     {
-      "url": "http://127.0.0.1:5000",
-      "description": "Local Sovereign Edge C2 Listener (Teluk Intan Node)"
+      "url": "http://127.0.0.1:8000",
+      "description": "Local ALIF OMEGA-SOVEREIGN v4.0 / PLASMA ASGI Gateway"
+    },
+    {
+      "url": "http://127.0.0.1:8010",
+      "description": "Local Antigravity + Gemini Hybrid Bridge (Android IDE v2.0 Compatible)"
     },
     {
       "url": "http://127.0.0.1:8080",
-      "description": "Local Go Knowledge Scribe"
+      "description": "Local The Great Scribe Go Knowledge Server"
     },
     {
-      "url": "https://tesseraqs.cloud-ip.cc",
-      "description": "Production Public Portal & Attestation Gateway"
+      "url": "http://127.0.0.1:5000",
+      "description": "Local Teluk Intan OMEGA C2 Edge Listener"
     }
   ],
   "paths": {
@@ -307,370 +311,1274 @@
         }
       }
     },
-    "/api/health": {
+    "/attestation/ecosystem_manifest.json": {
       "get": {
-        "summary": "PLASMA System Health & Ledger Status",
+        "tags": [
+          "Attestation"
+        ],
+        "summary": "Ecosystem Federation & Service Discovery Manifest",
         "responses": {
           "200": {
-            "description": "System health & ledger verification status"
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/attestation/security.json": {
+      "get": {
+        "tags": [
+          "Attestation"
+        ],
+        "summary": "RFC 9116 Security Attestation Manifest (JSON)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/attestation/sovereign_consensus.json": {
+      "get": {
+        "tags": [
+          "Attestation"
+        ],
+        "summary": "Teluk Intan Node ZKP Sovereign Consensus Records",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/.well-known/security.txt": {
+      "get": {
+        "tags": [
+          "Attestation"
+        ],
+        "summary": "RFC 9116 Coordinated Vulnerability Disclosure Policy",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/ca.crt": {
+      "get": {
+        "tags": [
+          "Attestation"
+        ],
+        "summary": "Sovereign X.509 RSA-4096 Root CA Certificate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "PLASMA"
+        ],
+        "summary": "PLASMA & Antigravity Bridge Health Probe",
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
     },
     "/api/ledger/verify": {
       "get": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Verify LuhMahfuz SHA-256 Merkle Chain",
         "responses": {
           "200": {
-            "description": "Chain verification + Raqib/Atid telemetry"
+            "description": "OK"
           }
         }
       }
     },
     "/api/orchestrate": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Run Full PLASMA + Wafq + Zabaniyah Pipeline",
         "responses": {
           "200": {
-            "description": "Orchestration result with T0-T4 and LuhMahfuz seal"
+            "description": "OK"
           }
         }
       }
     },
     "/api/orchestrate/stream": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Stream PLASMA Pipeline Events via SSE",
         "responses": {
           "200": {
-            "description": "text/event-stream stage telemetry"
+            "description": "OK"
           }
         }
       }
     },
     "/api/wafq/compute": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Compute Wafq Matrix (3x3-369x369) & RDWT Tensor",
         "responses": {
           "200": {
-            "description": "RDWT tensor energy, entropy, and symmetry proof"
+            "description": "OK"
           }
         }
       }
     },
     "/api/security/cmid": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Evaluate Tri-Axis CMID & Zabaniyah Gate",
         "responses": {
           "200": {
-            "description": "CMID scores + gate verdict"
+            "description": "OK"
           }
         }
       }
     },
     "/api/threat/evaluate": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Threat-Adaptive Decision Engine (T0-T4)",
         "responses": {
           "200": {
-            "description": "Reversible-first T0-T4 decision record"
+            "description": "OK"
           }
         }
       }
     },
     "/api/intel/analyze": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Extract & Defang IOCs + Defensive Triage",
         "responses": {
           "200": {
-            "description": "Defanged IOCs, SHA-256 digest, and T0-T4 decision"
+            "description": "OK"
           }
         }
       }
     },
     "/api/legal/assess": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Assess Malaysian Cyber Law Obligations (Act 854, PDPA A1727, Act 563, Act 866)",
         "responses": {
           "200": {
-            "description": "Statutory agencies, duties, and reporting timelines"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/run": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Execute Bounded-Turn Autonomous Agent Swarm",
         "responses": {
           "200": {
-            "description": "Swarm execution log and synthesized output"
+            "description": "OK"
           }
         }
       }
     },
     "/api/knowledge": {
       "get": {
-        "summary": "List KnowledgeVault Entries",
+        "tags": [
+          "Knowledge"
+        ],
+        "summary": "List KnowledgeVault FTS5 Entries",
         "responses": {
           "200": {
-            "description": "FTS5 indexed items"
+            "description": "OK"
           }
         }
       },
       "post": {
-        "summary": "Ingest KnowledgeVault Entry",
+        "tags": [
+          "Knowledge"
+        ],
+        "summary": "Ingest KnowledgeVault Entry with L0-L5 Label",
         "responses": {
           "200": {
-            "description": "Created entry with epistemic label"
+            "description": "OK"
           }
         }
       }
     },
     "/api/knowledge/{id}": {
       "delete": {
+        "tags": [
+          "Knowledge"
+        ],
         "summary": "Delete KnowledgeVault Entry by ID",
         "responses": {
           "200": {
-            "description": "Entry deleted"
+            "description": "OK"
           }
         }
       }
     },
     "/v1/knowledge/search": {
       "get": {
-        "summary": "BM25 Lexical Knowledge Search",
+        "tags": [
+          "Knowledge"
+        ],
+        "summary": "BM25 / FTS5 Lexical Knowledge Search (Scribe-Go & PLASMA)",
         "responses": {
           "200": {
-            "description": "Ranked snippets with epistemic_level"
+            "description": "OK"
           }
         }
       }
     },
     "/v1/knowledge/context": {
       "get": {
-        "summary": "Bounded Context Package for Gemini Adapter",
+        "tags": [
+          "Knowledge"
+        ],
+        "summary": "Bounded L0-L5 Context Package for Gemini & Antigravity Bridge",
         "responses": {
           "200": {
-            "description": "Bounded context preserving L0-L5 labels"
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "Knowledge"
+        ],
+        "summary": "The Great Scribe Go Server Liveness Probe (:8080)",
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
     },
     "/api/provenance/register": {
       "post": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Register Read-Only Artifact Manifest (SHA-256)",
         "responses": {
           "200": {
-            "description": "Manifest with quarantine scan & ledger anchor"
+            "description": "OK"
           }
         }
       }
     },
     "/api/provenance/artifacts": {
       "get": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "List Registered Provenance Manifests",
         "responses": {
           "200": {
-            "description": "List of SHA-256 manifests"
+            "description": "OK"
           }
         }
       }
     },
     "/api/provenance/verify": {
       "post": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Verify Artifact Integrity Against Sealed Manifest",
         "responses": {
           "200": {
-            "description": "Digest match result"
+            "description": "OK"
           }
         }
       }
     },
     "/api/governance/decisions": {
       "get": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "List Append-Only WORM Governance Decisions",
         "responses": {
           "200": {
-            "description": "Immutable decision & appeal timeline"
+            "description": "OK"
           }
         }
       }
     },
     "/api/governance/revoke": {
       "post": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Permanent Revocation (Dual-Control + >=6/8 BFT Quorum)",
         "responses": {
           "200": {
-            "description": "Approval or rejection with guardrail reason"
+            "description": "OK"
           }
         }
       }
     },
     "/api/governance/appeal": {
       "post": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Submit Append-Only Appeal & Counter-Evidence",
         "responses": {
           "200": {
-            "description": "Appended APPEALED/RESTORED event"
+            "description": "OK"
           }
         }
       }
     },
     "/api/quorum/evaluate": {
       "post": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Evaluate 8-Node Hamalatul Arsh BFT Quorum (>=6/8)",
         "responses": {
           "200": {
-            "description": "APPROVED or REJECTED quorum result"
+            "description": "OK"
           }
         }
       }
     },
     "/api/incidents/package": {
       "post": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Build Forensic & NC4S/JPDP/PDRM Incident Bundle",
         "responses": {
           "200": {
-            "description": "Unified statutory readiness bundle"
+            "description": "OK"
           }
         }
       }
     },
     "/api/incidents/notify": {
       "post": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Dispatch Act 854 <=6h / PDPA s.12B Notification",
         "responses": {
           "200": {
-            "description": "Notification delivery log"
+            "description": "OK"
           }
         }
       }
     },
     "/api/incidents/notify/log": {
       "get": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Retrieve Incident Notification Log",
         "responses": {
           "200": {
-            "description": "Audit log of dispatched notifications"
+            "description": "OK"
           }
         }
       }
     },
     "/api/incidents/notify/config": {
       "get": {
+        "tags": [
+          "Governance"
+        ],
         "summary": "Inspect Notification Channel Readiness",
         "responses": {
           "200": {
-            "description": "Webhook/email configuration status"
+            "description": "OK"
           }
         }
       }
     },
     "/api/healer/diagnostics": {
       "get": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Run AutoHealer Diagnostic Checks",
         "responses": {
           "200": {
-            "description": "Diagnostic matrix & remediation logs"
+            "description": "OK"
           }
         }
       }
     },
     "/api/healer/remediate": {
       "post": {
+        "tags": [
+          "PLASMA"
+        ],
         "summary": "Trigger Safe Auto-Remediation Action",
         "responses": {
           "200": {
-            "description": "Remediation action receipt"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/forensic/timeline": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "ForensicAgent: Ordered Timeline & Temporal Gap Analysis",
         "responses": {
           "200": {
-            "description": "Sorted timeline & suspicious gap alerts"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/forensic/verify": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "ForensicAgent: Read-Only SHA-256 Integrity Check",
         "responses": {
           "200": {
-            "description": "LULUS/GAGAL hash verification"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/forensic/correlate": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "ForensicAgent: Correlate IOCs Against Ledger",
         "responses": {
           "200": {
-            "description": "Cross-referenced ledger matches"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/osint/domain": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "OSINTAgent: Domain & Phishing Heuristics",
         "responses": {
           "200": {
-            "description": "Heuristic domain risk report"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/osint/ip": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "OSINTAgent: IP Classification & Opt-In Geo",
         "responses": {
           "200": {
-            "description": "IP range classification"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/osint/extract": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "OSINTAgent: Extract Defanged IOCs from Text",
         "responses": {
           "200": {
-            "description": "Defanged URL/IP/SHA256/Email lists"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/threatintel/ttp": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "ThreatIntelAgent: MITRE ATT&CK TTP Lookup",
         "responses": {
           "200": {
-            "description": "Matched ATT&CK tactics & techniques"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/threatintel/cve": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "ThreatIntelAgent: Local CVE Catalog Lookup",
         "responses": {
           "200": {
-            "description": "CVSS severity & product impact"
+            "description": "OK"
           }
         }
       }
     },
     "/api/agents/threatintel/assess": {
       "post": {
+        "tags": [
+          "ExtendedAgents"
+        ],
         "summary": "ThreatIntelAgent: Ecosystem Risk Assessment",
         "responses": {
           "200": {
-            "description": "Synthesized threat posture"
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/bridge/stream": {
+      "post": {
+        "tags": [
+          "AntigravityBridge"
+        ],
+        "summary": "Antigravity SDK + Gemini Typed SSE Stream (Desktop & Android IDE v2.0)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "ALIF v4.0 Full Non-Secret Operational Status & DB Integrity Seal",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/laws": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "List 5 Absolute Sovereign Ecosystem Laws",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/laws/evaluate": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Deterministically Evaluate Context Against 5 Absolute Laws",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wafq/constant/{order}": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Compute Exact Odd-Order Wafq Constant M_n (M_369 = 25,121,889)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wafq/matrix/verify": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Generate or Verify 2D Isotropic Wafq Matrix Off Event Loop",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wafq/hypercomplex/ops": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "4D Quaternion & 8D Octonion Cayley-Dickson Operations & Chaos Rotation",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wafq/vpu/command": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Dispatch Command Payload to 9x9 NVMe_Controller VPU",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/wafq/palindrome": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Execute Forward/Reverse ABCDEFGFEDCBA Palindrome Symmetry Validation",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/wafq/matrix114": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Retrieve Deterministic 114-Layer Cognitive Matrix Registry",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/security/tesseraqs": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "TesseraQs L2-Norm Semantic Firewall & Unicode Normalization Scan",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/security/yinyang": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "YinyangDialectics Recursive Synthesis & Equilibrium Debate",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/security/cmid": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "ALIF v4.0 TriAxisCMID Adversarial Screening & Decoded Layers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/security/shield/watermark": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Generate/Verify HMAC-SHA256 Anti-Training Provenance Tag",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/security/shield/tensor": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Apply Bounded Perturbation to Numeric Tensor Vector",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/crypto/status": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Truthful Cryptographic Posture (Ed25519+SHA3-256, ML-DSA-65, Research LWE)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/crypto/lwe/roundtrip": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Run Real Lattice Learning-With-Errors (LWE) Keygen/Encrypt/Decrypt Roundtrip",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/crypto/oath/verify": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Verify Event Trace Against Sovereign Oath LTL Invariants",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ledger/chain": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Read Recent Merkle-DAG Signed Event Nodes",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ledger/append": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Append Signed Event Node to Merkle-DAG Ledger",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ledger/verify": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Verify Merkle-DAG Hashes, Parent Links & Monotonic Sequence",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ledger/receipt": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Generate Signed Rollback-Resistant SwissCertLand Receipt",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/providers": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Health Status of Authorized Compute Providers & Circuit Breakers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/agy-status": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Google Antigravity SDK v0.1.24 Agent Readiness Status",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/agy-run": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Screen & Execute Prompt via ALIFAntigravityAgent",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/orchestrator/jobs": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "List Persisted Swarm DAG Jobs from SQLite WAL",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Submit Topological DAG Job to ALIF_SwarmOrchestrator",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Inspect Checkpoint State for Swarm Job",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/jobs/{job_id}/run": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Execute or Resume Swarm DAG Job",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/orchestrator/jobs/{job_id}/pause": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Pause Swarm Job with Rate-Limit Cooldown Window",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/orchestrator/jobs/{job_id}/export": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Export Sovereign Dossier Report for Job",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/orchestrator/resume-due": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Auto-Resume Expired Cooldown Swarm Jobs",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/evolution/evaluate": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Evaluate AST Structure & Composite Virtue Score (1.0000)",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/evolution/cycle": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Run Safe Staged Recursive AST Enhancement Cycle",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/forensics/contradictions": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Detect Yin-Yang Temporal Contradictions Across Access & Email Logs",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/forensics/perjury": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Isolate Witness Statement Contradictions Against Objective Telemetry",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/forensics/collusion": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Analyze Weighted Collusion Graph Cycles & Node Strengths",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/forensics/draft/ntp": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Draft Bahasa Melayu Tribunal Notice to Produce (Lawyer Review Draft)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/v77/dtw": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Sakoe-Chiba Constrained Adaptive Dynamic Time Warping (A-DTW)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/v77/xcorr": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Spearman Rank Non-Linear Cross-Correlation Across Lags",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/v77/spikes": {
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Detect Numeric Outliers via Median Absolute Deviation (MAD)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/v77/metrics": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Read Recent V-77 Asset Metrics & Sentiment Logs",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Record V-77 Asset Metric Sealed in SQLite WAL",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/v77/rpc-health": {
+      "get": {
+        "tags": [
+          "ALIF-v4"
+        ],
+        "summary": "Read-Only Web3 JSON-RPC eth_blockNumber Health Probe",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/agi/dag/execute": {
+      "post": {
+        "tags": [
+          "QuantumAI-Org"
+        ],
+        "summary": "QuantumAI Organisation: Multi-Agent Topological DAG Execution",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/agi/crisis/simulate": {
+      "post": {
+        "tags": [
+          "QuantumAI-Org"
+        ],
+        "summary": "QuantumAI Organisation: Enterprise Crisis & PQC Resilience Simulation",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/agi/risk/assess": {
+      "post": {
+        "tags": [
+          "QuantumAI-Org"
+        ],
+        "summary": "QuantumAI Organisation: 1/3/5-Year Multi-Horizon Risk Assessment",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/meeting/simulate": {
+      "post": {
+        "tags": [
+          "QuantumAI-Org"
+        ],
+        "summary": "QuantumAI Organisation: Executive Board Multi-Agent Meeting & Minutes",
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -683,6 +1591,11 @@
         "name": "X-Sovereign-Signature",
         "in": "header",
         "description": "HMAC-SHA256 cryptographic signature header computed using SOVEREIGN_SECRET_KEY"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Constant-time Bearer token authentication for protected ALIF v4.0 & Scribe endpoints"
       }
     },
     "schemas": {

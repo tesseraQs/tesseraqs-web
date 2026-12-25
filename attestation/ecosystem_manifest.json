@@ -1,0 +1,164 @@
+{
+  "schema_version": "2026.12-v4.0",
+  "ecosystem": "tesseraQs Sovereign Ecosystem",
+  "canonical_portal": "https://tesseraqs.cloud-ip.cc",
+  "updated_at_utc": "2026-12-25T13:30:00Z",
+  "operational_base": "Teluk Intan Operational Base, Perak, Malaysia",
+  "architect": "Aizisaidi Bin Abdul Aziz (TSA Ed)",
+  "epistemic_charter": "DOC-ARCH-EPISTEMIC-CHARTER-2026",
+  "discovery_endpoints": {
+    "openapi": "https://tesseraqs.cloud-ip.cc/openapi.json",
+    "ecosystem_manifest": "https://tesseraqs.cloud-ip.cc/attestation/ecosystem_manifest.json",
+    "security_rfc9116_json": "https://tesseraqs.cloud-ip.cc/attestation/security.json",
+    "security_rfc9116_txt": "https://tesseraqs.cloud-ip.cc/.well-known/security.txt",
+    "zkp_consensus": "https://tesseraqs.cloud-ip.cc/attestation/sovereign_consensus.json",
+    "root_ca_pem": "https://tesseraqs.cloud-ip.cc/ca.crt",
+    "verify_script": "https://tesseraqs.cloud-ip.cc/verify_defense.sh"
+  },
+  "services": [
+    {
+      "id": "enclave-web",
+      "name": "tesseraQs Sovereign Enclave Portal",
+      "default_url": "https://tesseraqs.cloud-ip.cc",
+      "health_path": "/attestation/security.json",
+      "protocol": "HTTPS / Static Air-Gap",
+      "repo": "tesseraQs/tesseraqs-web"
+    },
+    {
+      "id": "alif-v4-gateway",
+      "name": "ALIF OMEGA-SOVEREIGN v4.0 ASGI Gateway",
+      "default_url": "http://127.0.0.1:8000",
+      "health_path": "/health",
+      "ready_path": "/ready",
+      "status_path": "/api/v1/status",
+      "agy_status_path": "/api/v1/orchestrator/agy-status",
+      "agy_run_path": "/api/v1/orchestrator/agy-run",
+      "protocol": "HTTP/JSON + Bearer Auth",
+      "repo": "tesseraQs/alif-omega-sovereign-v4"
+    },
+    {
+      "id": "plasma-asgi-core",
+      "name": "PLASMA ASGI Sovereign Core",
+      "default_url": "http://127.0.0.1:8000",
+      "health_path": "/api/health",
+      "stream_path": "/api/orchestrate/stream",
+      "protocol": "HTTP/JSON/SSE",
+      "repo": "tesseraQs/tesseraQs-Sovereign-Ecosystem"
+    },
+    {
+      "id": "antigravity-bridge",
+      "name": "Antigravity + Gemini Hybrid Bridge",
+      "default_url": "http://127.0.0.1:8010",
+      "health_path": "/api/health",
+      "alt_health_path": "/health",
+      "stream_path": "/api/bridge/stream",
+      "context_path": "/v1/knowledge/context",
+      "android_compatible": true,
+      "protocol": "FastAPI HTTP/SSE",
+      "repo": "tesseraQs/tesseraQs-Sovereign-Ecosystem"
+    },
+    {
+      "id": "great-scribe-go",
+      "name": "The Great Scribe Knowledge API (Go)",
+      "default_url": "http://127.0.0.1:8080",
+      "health_path": "/healthz",
+      "search_path": "/v1/knowledge/search",
+      "context_path": "/v1/knowledge/context",
+      "protocol": "Go 1.22 HTTP/JSON BM25",
+      "repo": "tesseraQs/The_Great_Scribe"
+    },
+    {
+      "id": "command-center-ui",
+      "name": "React Command Center GUI",
+      "default_url": "http://127.0.0.1:3000",
+      "health_path": "/",
+      "protocol": "Vite / React / TypeScript / Firebase",
+      "repo": "tesseraQs/tesseraQs-Sovereign-Ecosystem"
+    },
+    {
+      "id": "omega-c2-edge",
+      "name": "Teluk Intan OMEGA C2 Edge Listener",
+      "default_url": "http://127.0.0.1:5000",
+      "health_path": "/health",
+      "ready_path": "/ready",
+      "metrics_path": "/metrics",
+      "dispatch_path": "/omni-listener",
+      "protocol": "HMAC-SHA256 Telemetry / Prometheus",
+      "repo": "tesseraQs/tesseraQs-Sovereign-Ecosystem"
+    }
+  ],
+  "repositories": [
+    {
+      "full_name": "tesseraQs/alif-omega-sovereign-v4",
+      "url": "https://github.com/tesseraQs/alif-omega-sovereign-v4",
+      "visibility": "private",
+      "stack": "Python 3.12 • FastAPI • SQLite WAL • NumPy • Antigravity SDK",
+      "verification": "WAVE2-CERTIFIED • 205/205 pytest (98% coverage) • Virtue 1.0000",
+      "role": "Enjin Automasi Ejen ASGI v4.0, Wafq 369×369, 4D/8D Hypercomplex, LWE, Merkle-DAG & Forensik V-77"
+    },
+    {
+      "full_name": "tesseraQs/tesseraQs-Sovereign-Ecosystem",
+      "url": "https://github.com/tesseraQs/tesseraQs-Sovereign-Ecosystem",
+      "visibility": "private",
+      "stack": "Python 3.13 • React/Vite/TS • FastAPI Bridge • Go 1.22",
+      "verification": "CI Passing • 44/44 Python unittest • TS Core Verified • Go Build",
+      "role": "Monorepo Bersepadu PLASMA ASGI (:8000), Command Center (:3000), Antigravity Bridge (:8010) & Scribe-Go (:8080)"
+    },
+    {
+      "full_name": "tesseraQs/Antigravity",
+      "url": "https://github.com/tesseraQs/Antigravity",
+      "visibility": "private",
+      "stack": "Kotlin 2.4 • Jetpack Compose • Android API 24–36 • Firestore",
+      "verification": "CI Passing • v2.0.0 Pariti Penuh Windows IDE • JUnit + Robolectric",
+      "role": "IDE Mudah Alih & Ruang Kerja Ejen Autonomi Berbilang Langkah (10 alatan, Slash Commands, Proceed Gate, SSE Bridge)"
+    },
+    {
+      "full_name": "tesseraQs/The_Great_Scribe",
+      "url": "https://github.com/tesseraQs/The_Great_Scribe",
+      "visibility": "private",
+      "stack": "Go 1.22 • BM25/FTS5 • slog JSON • Docker",
+      "verification": "CI Passing (Go + Static Security + Docker) • Epistemik L0–L5",
+      "role": "Enjin Arkib Pengetahuan Berdaulat, Memori Ejen & Pembekal Konteks Terhad Berlabel Epistemik"
+    },
+    {
+      "full_name": "tesseraQs/TesseraQs_Organisation",
+      "url": "https://github.com/tesseraQs/TesseraQs_Organisation",
+      "visibility": "private",
+      "stack": "100% Go • Multi-Agent DAG • NIST FIPS 203/204 PQC • Helm K8s",
+      "verification": "CI Passing • SDK Go/Python/TS • BNM RMiT / PDPA / Akta 854",
+      "role": "Platform Organisasi AI Autonomi QuantumAI Dynamics, Simulasi Lembaga/Krisis & Pengurusan Kunci ML-KEM-1024/ML-DSA-87"
+    },
+    {
+      "full_name": "tesseraQs/Omega-Sovereign-Master",
+      "url": "https://github.com/tesseraQs/Omega-Sovereign-Master",
+      "visibility": "private",
+      "stack": "Python • Go • HQS-TLS (X25519-ML-KEM-768)",
+      "verification": "CI Passing • Protokol OMEGA-313",
+      "role": "Teras Induk Orkestrasi Kedaulatan Kognitif OMEGA-313, Risikan OSINT Teragih & Lejar Forensik"
+    },
+    {
+      "full_name": "tesseraQs/TesseraQs_Graphical_User_Interface",
+      "url": "https://github.com/tesseraQs/TesseraQs_Graphical_User_Interface",
+      "visibility": "private",
+      "stack": "Python • Go • WasmForge • gRPC • Web GUI",
+      "verification": "CI Passing • Model Alpha Layer 2–5",
+      "role": "Antara Muka Grafik Telemetri Kawanan, Model Alpha OMNI-WAFQ & Kawalan Kualiti Layer 2–5"
+    },
+    {
+      "full_name": "tesseraQs/TesseraQs_Prompts_Master",
+      "url": "https://github.com/tesseraQs/TesseraQs_Prompts_Master",
+      "visibility": "private",
+      "stack": "Python • 50 Modul Staging (mod_01..mod_50) • Lattice/AES-GCM",
+      "verification": "CI Passing • Multi-Layer Alpha Swarm",
+      "role": "Enjin Penjanaan Prompt Kognitif, 50 Modul Perusahaan & Orkestrasi Kawanan Pekerja Teragih"
+    },
+    {
+      "full_name": "tesseraQs/tesseraqs-web",
+      "url": "https://github.com/tesseraQs/tesseraqs-web",
+      "visibility": "public",
+      "stack": "HTML5 • CSS3 • Vanilla ES2022 • Web Crypto API • OpenAPI 3.1",
+      "verification": "GitHub Pages Live • RFC 9116 • 0 External CDN Dependencies",
+      "role": "Portal Awam Sovereign Enclave, Hab Ketersambungan Langsung, Makmal 7-dalam-1 & Pusat Attestasi"
+    }
+  ]
+}

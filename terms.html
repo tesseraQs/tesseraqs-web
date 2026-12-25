@@ -29,6 +29,7 @@
         </a>
         <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
           <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#ketersambungan" data-ms="Mesh" data-en="Mesh">Mesh</a>
           <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
           <a href="portal.html" data-ms="Portal" data-en="Portal">Portal</a>
           <a href="docs.html" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
@@ -38,6 +39,7 @@
           <a href="terms.html" aria-current="page" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
           <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
@@ -100,11 +102,39 @@
 
             <article class="card">
               <span class="mono-tag amber">PEMILIKAN &amp; PENAFIAN KEJURUTERAAN</span>
-              <h3>Hak Cipta &amp; Had Tanggungjawab</h3>
+              <h3>Hak Cipta, Semakan Peguam &amp; Draf NTP</h3>
               <p>
                 Ekosistem <code>tesseraQs / The Great Scribe</code> dimiliki oleh <strong>tesseraQs</strong> (Pengasas: Aizisaidi Bin Abdul
-                Aziz / TSA Ed). Semua output pemetaan undang-undang dan penilaian ancaman adalah panduan sokongan kejuruteraan serta bukan
-                nasihat guaman rasmi atau pengganti pengauditan pihak ketiga.
+                Aziz / TSA Ed). Semua output pemetaan undang-undang, dossier forensik automatik, dan draf <strong>Notice to Produce (NTP)</strong>
+                tribunal yang dijana (seperti melalui <code>/api/v1/forensics/draft/ntp</code>) adalah panduan sokongan kejuruteraan semata-mata
+                — <strong>bukan nasihat guaman rasmi</strong> dan <strong>wajib disemak serta disahkan oleh peguam bertauliah</strong> sebelum
+                sebarang pemfailan undang-undang atau prosiding tribunal.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag cyan">5 HUKUM MUTLAK ALIF V4.0 &amp; SUMPAH LTL</span>
+              <h3>Piagam ALIF OMEGA-SOVEREIGN v4.0</h3>
+              <p>
+                Semua ejen dan orkestrator dalam ekosistem tertakluk secara deterministik kepada <strong>5 Hukum Mutlak ALIF OMEGA-SOVEREIGN v4.0</strong>:
+              </p>
+              <ul>
+                <li><strong>LAW-01 (Autonomi &amp; Kedaulatan Tempatan):</strong> Tiada titik kegagalan tunggal awan atau pendedahan kunci rahsia.</li>
+                <li><strong>LAW-02 (Keseimbangan Isotropik Wafq):</strong> Simetri agihan beban dan skor kognitif <code>M_n = n(n²+1)/2</code>.</li>
+                <li><strong>LAW-03 (Ketelusan Epistemik L0–L5):</strong> Pemerhatian teknikal tidak boleh disamakan dengan sabitan tanpa bukti sah.</li>
+                <li><strong>LAW-04 (Integriti Lejar WORM &amp; Merkle-DAG):</strong> Pemeteraian tindakan kritikal secara append-only tanpa padam sejarah.</li>
+                <li><strong>LAW-05 (Sumpah Kedaulatan LTL):</strong> Pematuhan invarian Logik Temporal Linear <code>I_sub</code> (keizinan pengendali), <code>I_harm</code> (skor kemudaratan <code>&le;</code> ambang), dan <code>I_tot</code> (rekod jejak audit penuh).</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag violet">TADBIR URUS BNM RMiT &amp; KAWAL SELIA</span>
+              <h3>Penjajaran Risiko Teknologi &amp; Rantaian Jagaan</h3>
+              <p>
+                Kawalan tadbir urus operasi, pengasingan kelayakan, daya tahan siber, pengurusan kunci kriptografi, dan pemeteraian log
+                audit append-only diselaraskan dengan rangka kerja <strong>BNM RMiT</strong> (Risk Management in Technology) di samping
+                Akta Keselamatan Siber 2024 [Akta 854] dan PDPA 2010 [Akta 709 / A1727]. Sebarang artifak forensik atau draf NTP kekal
+                sebagai bahan sokongan teknikal yang tertakluk kepada pengesahan peguam bertauliah dan pengauditan pihak ketiga bebas.
               </p>
             </article>
           </div>
@@ -126,6 +156,7 @@
     </footer>
 
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
   </body>
 </html>

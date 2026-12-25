@@ -29,6 +29,7 @@
         </a>
         <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
           <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#ketersambungan" data-ms="Mesh" data-en="Mesh">Mesh</a>
           <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
           <a href="portal.html" data-ms="Portal" data-en="Portal">Portal</a>
           <a href="docs.html" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
@@ -38,6 +39,7 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
           <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
@@ -75,6 +77,7 @@
                 <li><strong>E-mel Rasmi:</strong> <code>security@tesseraqs.cloud-ip.cc</code></li>
                 <li><strong>Bahasa Pilihan:</strong> Bahasa Melayu (<code>ms</code>), English (<code>en</code>)</li>
                 <li><strong>Fail Standard:</strong> <a href=".well-known/security.txt">/.well-known/security.txt</a> &amp; <a href="attestation/security.json">/attestation/security.json</a></li>
+                <li><strong>Manifes Ekosistem:</strong> <a href="attestation/ecosystem_manifest.json">/attestation/ecosystem_manifest.json</a></li>
                 <li><strong>Bukti Konsensus Nod:</strong> <a href="attestation/sovereign_consensus.json">/attestation/sovereign_consensus.json</a></li>
               </ul>
               <p style="margin-top:0.75rem;">
@@ -113,6 +116,26 @@ python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc<
                 <button type="button" class="copy-btn" data-copy-target="#sec-verify-cmd">Salin</button>
               </div>
             </article>
+
+            <article class="card">
+              <span class="mono-tag cyan">PENGERASAN ASGI ALIF V4.0</span>
+              <h3>CORS Loopback Ketat, Auth Masa Malar &amp; CSP</h3>
+              <ul>
+                <li><strong>Strict Loopback CORS:</strong> Get laluan ASGI <code>ALIF v4.0</code> mengehadkan asal rentas-domain (CORS) kepada pasangan loopback tempatan (<code>127.0.0.1</code> / <code>localhost</code>) serta asal sah pengendali, menghalang capaian senyap dari laman luar.</li>
+                <li><strong>Constant-Time Bearer Token Auth:</strong> Titik akhir dilindungi (<code>/api/v1/*</code> mutasi, lejar &amp; orkestrator) menguatkuasakan pengesahan token <code>Bearer</code> menggunakan perbandingan masa malar (<code>hmac.compare_digest</code>) bagi mengelak serangan saluran sisi masa.</li>
+                <li><strong>Content-Security-Policy:</strong> Pengepala <code>Content-Security-Policy</code> dengan dasar ketat <code>script-src 'self'</code> menyekat pelaksanaan skrip sebaris tanpa kebenaran dan suntikan kod luaran.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="mono-tag violet">PAGAR BAJET ANTIGRAVITY BRIDGE</span>
+              <h3>Perlindungan <code>BudgetConfig</code> &amp; Pemutus Litar Ejen</h3>
+              <ul>
+                <li><strong>Kawalan <code>BudgetConfig</code>:</strong> Antigravity + Gemini Hybrid Bridge (<code>:8010</code>) menguatkuasakan had keras token, bajet panggilan, tempoh tetingkap dan kuota pusingan ejen melalui <code>BudgetConfig</code> untuk mencegah gelung autonomi tanpa had.</li>
+                <li><strong>Pengasingan Kelayakan:</strong> Tiada kunci API atau token ditanam dalam kod klien awam; token operator hanya dipegang dalam memori/<code>sessionStorage</code> dan disahkan oleh pelayan secara terasing.</li>
+                <li><strong>Kelulusan Proceed Gate:</strong> Operasi berimpak tinggi memerlukan pengesahan manusia serta direkodkan secara tidak boleh ubah dalam lejar audit.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
@@ -133,6 +156,7 @@ python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc<
     </footer>
 
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
   </body>
 </html>

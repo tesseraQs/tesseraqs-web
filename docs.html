@@ -6,7 +6,7 @@
     <title>Dokumentasi API &amp; Penjelajah OpenAPI 3.1 — tesseraQs</title>
     <meta
       name="description"
-      content="Rujukan interaktif 42+ endpoint API ekosistem tesseraQs: PLASMA ASGI Core (:8000), Scribe-Go (:8080), dan Teluk Intan C2 Listener (:5000) dengan spesifikasi OpenAPI 3.1.0."
+      content="Rujukan interaktif OpenAPI 3.1.0 v4.0 (95 Laluan) ekosistem tesseraQs: ALIF OMEGA-SOVEREIGN v4.0 (:8000 /api/v1/*), PLASMA ASGI (:8000 /api/*), Antigravity Bridge (:8010), The Great Scribe Go (:8080), QuantumAI Organisation (:8090), OMEGA C2 (:5000), dan Attestation Mesh (tesseraqs.cloud-ip.cc)."
     />
     <meta name="theme-color" content="#050811" />
     <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/docs.html" />
@@ -29,6 +29,7 @@
         </a>
         <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
           <a href="index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="index.html#ketersambungan" data-ms="Mesh" data-en="Mesh">Mesh</a>
           <a href="index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
           <a href="portal.html" data-ms="Portal" data-en="Portal">Portal</a>
           <a href="docs.html" aria-current="page" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
@@ -38,6 +39,7 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
           <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
@@ -49,7 +51,7 @@
         <div class="container">
           <div class="status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>OPENAPI 3.1.0 • PLASMA ASGI + SCRIBE-GO + C2 TELEMETRY</span>
+            <span>OPENAPI 3.1.0 v4.0 (95 LALUAN) • ALIF v4.0 + PLASMA + BRIDGE + SCRIBE-GO + QUANTUMAI + C2 + ATTESTATION MESH</span>
           </div>
           <h1
             class="gradient-text"
@@ -59,11 +61,14 @@
             Dokumentasi API Bersepadu &amp; Penjelajah OpenAPI 3.1
           </h1>
           <p class="lead">
-            Senarai lengkap endpoint HTTP/JSON/SSE bagi teras PLASMA ASGI (<code>:8000</code>), Go Knowledge Scribe (<code>:8080</code>)
-            dan Teluk Intan C2 Listener (<code>:5000</code>) bersama contoh arahan <code>curl</code> sedia salin.
+            Rujukan penuh OpenAPI 3.1.0 v4.0 (<strong>95 Laluan</strong>) merentas <strong>ALIF OMEGA-SOVEREIGN v4.0</strong> (<code>:8000 /api/v1/*</code>),
+            <strong>PLASMA ASGI</strong> (<code>:8000 /api/*</code>), <strong>Antigravity Bridge</strong> (<code>:8010</code>),
+            <strong>The Great Scribe Go</strong> (<code>:8080</code>), <strong>QuantumAI Organisation</strong> (<code>:8090</code>),
+            <strong>OMEGA C2</strong> (<code>:5000</code>), dan <strong>Attestation Mesh</strong> (<code>tesseraqs.cloud-ip.cc</code>) bersama penguji permintaan langsung serta contoh <code>curl</code> sedia salin.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="openapi.json">Muat Turun openapi.json</a>
+            <a class="btn btn-secondary" href="#api-live-sandbox">Penguji API Langsung</a>
             <a class="btn btn-secondary" href="portal.html">Panduan Mula Pantas</a>
           </div>
         </div>
@@ -71,18 +76,100 @@
 
       <section>
         <div class="container">
+          <article id="api-live-sandbox" class="card" style="margin-bottom:1.5rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
+              <div>
+                <span class="mono-tag cyan">LIVE API SANDBOX • PENGUJI LANGSUNG</span>
+                <h2 class="section-title" style="margin-top:0.35rem;font-size:1.25rem;">Uji Endpoint Ekosistem &amp; Attestation Mesh</h2>
+              </div>
+              <span class="mono-tag">Zero-Secret • Permintaan Atas Permintaan Operator</span>
+            </div>
+            <p style="margin-top:0;margin-bottom:1rem;">
+              Klik <strong>Muat ke Penguji</strong> pada mana-mana kad endpoint di bawah untuk mengisi medan secara automatik, atau hantar permintaan terus ke <code>https://tesseraqs.cloud-ip.cc</code> atau nod tempatan anda (<code>:8000</code>, <code>:8010</code>, <code>:8080</code>, <code>:5000</code>).
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0.85rem;">
+              <div class="form-field" style="margin-bottom:0;">
+                <label class="form-label" for="sb-base-url">URL Pangkalan (Base URL)</label>
+                <input
+                  id="sb-base-url"
+                  type="url"
+                  class="input"
+                  list="sb-base-url-options"
+                  value="https://tesseraqs.cloud-ip.cc"
+                  placeholder="https://tesseraqs.cloud-ip.cc"
+                />
+                <datalist id="sb-base-url-options">
+                  <option value="https://tesseraqs.cloud-ip.cc"></option>
+                  <option value="http://127.0.0.1:8000"></option>
+                  <option value="http://127.0.0.1:8010"></option>
+                  <option value="http://127.0.0.1:8080"></option>
+                  <option value="http://127.0.0.1:5000"></option>
+                </datalist>
+              </div>
+              <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:0.65rem;">
+                <div class="form-field" style="margin-bottom:0;">
+                  <label class="form-label" for="sb-method">Kaedah</label>
+                  <select id="sb-method" class="select">
+                    <option value="GET" selected>GET</option>
+                    <option value="POST">POST</option>
+                    <option value="DELETE">DELETE</option>
+                    <option value="HEAD">HEAD</option>
+                  </select>
+                </div>
+                <div class="form-field" style="margin-bottom:0;">
+                  <label class="form-label" for="sb-path">Laluan Endpoint</label>
+                  <input
+                    id="sb-path"
+                    type="text"
+                    class="input"
+                    value="/attestation/ecosystem_manifest.json"
+                    placeholder="/attestation/ecosystem_manifest.json"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="form-field" style="margin-top:0.85rem;">
+              <label class="form-label" for="sb-token">Token Bearer (Pilihan — hanya disimpan dalam memori pelayar, tidak dihantar kecuali diisi)</label>
+              <input
+                id="sb-token"
+                type="password"
+                class="input"
+                autocomplete="off"
+                placeholder="Pilihan: Token Bearer untuk endpoint terlindung ALIF v4.0"
+              />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="sb-body">Muatan JSON (Request Body untuk POST / DELETE)</label>
+              <textarea
+                id="sb-body"
+                class="textarea"
+                rows="3"
+                style="min-height:84px;"
+                placeholder='{"prompt":"uji"}'
+              ></textarea>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <button id="sb-send-btn" type="button" class="btn btn-primary">Hantar Permintaan Langsung</button>
+              <a class="btn btn-secondary btn-sm" href="index.html#ketersambungan">Semak Status Mesh</a>
+            </div>
+            <pre id="sb-output" style="margin-top:0.85rem;max-height:300px;overflow:auto;">[SEDIA] Klik "Hantar Permintaan Langsung" untuk menguji GET https://tesseraqs.cloud-ip.cc/attestation/ecosystem_manifest.json atau pilih mana-mana endpoint di bawah.</pre>
+          </article>
+
           <div class="toolbar">
             <div id="api-filter-chips" class="chip-group" role="group" aria-label="Tapis Endpoint API">
               <button type="button" class="chip active" data-api-group="all">Semua</button>
-              <button type="button" class="chip" data-api-group="core">Teras &amp; Wafq</button>
-              <button type="button" class="chip" data-api-group="defense">Keselamatan &amp; Intel</button>
+              <button type="button" class="chip" data-api-group="attestation">Attestasi &amp; Discovery</button>
+              <button type="button" class="chip" data-api-group="alif-v4">ALIF v4.0 (/api/v1)</button>
+              <button type="button" class="chip" data-api-group="bridge">Antigravity Bridge (:8010)</button>
+              <button type="button" class="chip" data-api-group="core">PLASMA Teras (:8000)</button>
+              <button type="button" class="chip" data-api-group="defense">Pertahanan &amp; CMID</button>
               <button type="button" class="chip" data-api-group="governance">Tadbir Urus &amp; Akta 854</button>
-              <button type="button" class="chip" data-api-group="knowledge">KnowledgeVault &amp; Scribe</button>
-              <button type="button" class="chip" data-api-group="agents">Ejen Lanjutan</button>
-              <button type="button" class="chip" data-api-group="c2">C2 Bridge (:5000)</button>
+              <button type="button" class="chip" data-api-group="knowledge">Scribe-Go &amp; Vault</button>
+              <button type="button" class="chip" data-api-group="agents">Kawanan Ejen &amp; QuantumAI</button>
+              <button type="button" class="chip" data-api-group="c2">OMEGA C2 (:5000)</button>
             </div>
             <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-              <span id="api-count-badge" class="mono-tag cyan">42 Endpoint</span>
+              <span id="api-count-badge" class="mono-tag cyan">72 / 72 Endpoint Utama (95 dalam openapi.json)</span>
               <input id="api-search-input" type="search" class="search-input" placeholder="Cari laluan /api/..." aria-label="Cari endpoint API" />
             </div>
           </div>
@@ -107,6 +194,7 @@
     </footer>
 
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
     <script src="js/docs.js"></script>
   </body>
