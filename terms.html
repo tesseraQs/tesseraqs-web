@@ -8,7 +8,7 @@
       name="description"
       content="Terma perkhidmatan, prinsip tadbir urus T0–T4 boleh-balik, kawalan dwi-kelulusan dengan kuorum BFT >= 6/8, dan hak rayuan append-only dalam ekosistem tesseraQs."
     />
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content="#02040a" />
     <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/terms.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <canvas id="sovereign-bg-canvas" class="sovereign-bg-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
 
     <header class="site-header">
@@ -39,11 +40,15 @@
           <a href="terms.html" aria-current="page" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <button id="cmd-palette-btn" type="button" class="icon-pill-btn" title="Palet Arahan (Ctrl+K)" aria-label="Buka Palet Arahan">⌘K</button>
+          <button id="theme-cycle-btn" type="button" class="icon-pill-btn" title="Tukar Tema Visual" aria-label="Tukar Tema Visual"><span aria-hidden="true">◈</span><span class="btn-text-desktop"> PRISM</span></button>
+          <button id="fx-toggle-btn" type="button" class="icon-pill-btn hide-sm" title="Togol Kesan Grafik" aria-label="Togol Kesan Grafik">FX: MAX</button>
           <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
-          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false" title="Tukar Bahasa BM / EN">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress-bar" class="scroll-progress-bar"></div></div>
     </header>
 
     <main id="main-content">
@@ -64,13 +69,67 @@
             Semua tindakan pembendungan keselamatan dalam ekosistem tesseraQs membezakan antara tindak balas awal boleh-balik (T0–T4)
             dengan kesimpulan forensik muktamad. Pembendungan boleh berlaku pantas; sabitan kekal dan pendedahan awam tidak boleh.
           </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#bft-quorum">Ambang Kuorum BFT 6/8</a>
+            <a class="btn btn-secondary" href="#lima-hukum">5 Hukum Mutlak ALIF</a>
+            <a class="btn btn-secondary" href="privacy.html">Dasar Privasi</a>
+          </div>
         </div>
       </section>
 
       <section>
         <div class="container">
-          <div class="grid-2">
-            <article class="card">
+          <article class="entity-monolith holo-card" style="margin-bottom:1.5rem;" data-reveal>
+            <span class="mono-tag amber">PENAFIAN BUKAN NASIHAT GUAMAN &amp; PENYATUAN ENTITI</span>
+            <h2 style="margin-top:0.5rem;">Status Entiti Tidak Berdaftar, Bukan Nasihat Guaman &amp; Ketelusan L0–L5</h2>
+            <p>
+              <strong><code>omega-sovereign-intelligence</code></strong>, <strong><code>tesseraQs</code></strong>, dan
+              <strong><code>QuantumAI Dynamics</code></strong> (berserta label arkib/makmal dalaman <em>Omega Sovereign Labs</em>,
+              <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan
+              <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas tunggal</strong> dipimpin oleh
+              <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). Inisiatif ini <strong>tidak berdaftar</strong> dengan
+              SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>Penafian Penting:</strong> Semua dokumen tadbir urus, pemetaan undang-undang, dossier forensik dan draf
+              <strong>Notice to Produce (NTP)</strong> disediakan untuk rujukan teknikal/prototaip sahaja (<code>L1–L2</code>; ujian unit
+              dalaman terhad <code>L3</code>; bukan audit bebas <code>L4</code> atau produksi <code>L5</code>) dan <strong>bukan nasihat
+              guaman rasmi</strong>. Hubungan rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com"><code>edaizisaidi@gmail.com</code></a>
+              (RFC 9116: <code>security@tesseraqs.cloud-ip.cc</code>) · GitHub awam diluluskan:
+              <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp;
+              <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+            </p>
+          </article>
+
+          <article id="bft-quorum" class="card holo-card" style="margin-bottom:1.5rem;" data-reveal>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.75rem;">
+              <div>
+                <span class="mono-tag cyan">KUORUM KONSENSUS HAMALATUL ‘ARSH</span>
+                <h2 style="margin-top:0.3rem;font-size:1.25rem;">Ambang Pembatalan Kekal: 6 / 8 Nod (75%)</h2>
+              </div>
+              <span class="mono-tag">REVOKED • DWI-PELULUS + BUKTI SHA-256</span>
+            </div>
+            <div class="bft-bar" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="8" aria-label="Ambang Kuorum BFT 6 daripada 8 nod (75 peratus)">
+              <div class="bft-bar-fill" style="width:75%;"></div>
+            </div>
+            <ul class="pill-list" style="margin-top:0.85rem;margin-bottom:0;">
+              <li><span class="mono-tag cyan">Nod 1 • SAH</span></li>
+              <li><span class="mono-tag cyan">Nod 2 • SAH</span></li>
+              <li><span class="mono-tag cyan">Nod 3 • SAH</span></li>
+              <li><span class="mono-tag cyan">Nod 4 • SAH</span></li>
+              <li><span class="mono-tag cyan">Nod 5 • SAH</span></li>
+              <li><span class="mono-tag cyan">Nod 6 • KUORUM</span></li>
+              <li><span class="mono-tag">Nod 7 • SIMPANAN</span></li>
+              <li><span class="mono-tag">Nod 8 • SIMPANAN</span></li>
+            </ul>
+            <p style="font-size:0.88rem;margin-top:0.75rem;margin-bottom:0;">
+              Pembatalan kekal ditolak secara deterministik sekiranya kurang daripada 6 daripada 8 nod bersetuju, tiada sekurang-kurangnya
+              2 pelulus unik, atau medan rujukan bukti SHA-256 kosong.
+            </p>
+          </article>
+
+          <div class="bento-grid">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag cyan">KAWALAN DWI-KELULUSAN &amp; BFT</span>
               <h3>Pembatalan Kekal Berpagar Kuorum</h3>
               <p>
@@ -80,7 +139,7 @@
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag">HAK RAYUAN &amp; PEMULIHAN</span>
               <h3>Rekod Append-Only Tanpa Padam Sejarah</h3>
               <p>
@@ -90,7 +149,7 @@
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag violet">PENDEDAHAN AWAM &amp; KAWALAN KUASA</span>
               <h3>Label Teknikal Neutral</h3>
               <p>
@@ -100,41 +159,64 @@
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag amber">PEMILIKAN &amp; PENAFIAN KEJURUTERAAN</span>
               <h3>Hak Cipta, Semakan Peguam &amp; Draf NTP</h3>
               <p>
-                Ekosistem <code>tesseraQs / The Great Scribe</code> dimiliki oleh <strong>tesseraQs</strong> (Pengasas: Aizisaidi Bin Abdul
-                Aziz / TSA Ed). Semua output pemetaan undang-undang, dossier forensik automatik, dan draf <strong>Notice to Produce (NTP)</strong>
+                Inisiatif <code>tesseraQs / The Great Scribe</code> diterajui oleh <strong>Aizisaidi Abdul Aziz</strong> (inisiatif R&amp;D
+                bebas tidak berdaftar). Semua output pemetaan undang-undang, dossier forensik automatik, dan draf <strong>Notice to Produce (NTP)</strong>
                 tribunal yang dijana (seperti melalui <code>/api/v1/forensics/draft/ntp</code>) adalah panduan sokongan kejuruteraan semata-mata
                 — <strong>bukan nasihat guaman rasmi</strong> dan <strong>wajib disemak serta disahkan oleh peguam bertauliah</strong> sebelum
                 sebarang pemfailan undang-undang atau prosiding tribunal.
               </p>
             </article>
 
-            <article class="card">
-              <span class="mono-tag cyan">5 HUKUM MUTLAK ALIF V4.0 &amp; SUMPAH LTL</span>
-              <h3>Piagam ALIF OMEGA-SOVEREIGN v4.0</h3>
-              <p>
-                Semua ejen dan orkestrator dalam ekosistem tertakluk secara deterministik kepada <strong>5 Hukum Mutlak ALIF OMEGA-SOVEREIGN v4.0</strong>:
-              </p>
-              <ul>
-                <li><strong>LAW-01 (Autonomi &amp; Kedaulatan Tempatan):</strong> Tiada titik kegagalan tunggal awan atau pendedahan kunci rahsia.</li>
-                <li><strong>LAW-02 (Keseimbangan Isotropik Wafq):</strong> Simetri agihan beban dan skor kognitif <code>M_n = n(n²+1)/2</code>.</li>
-                <li><strong>LAW-03 (Ketelusan Epistemik L0–L5):</strong> Pemerhatian teknikal tidak boleh disamakan dengan sabitan tanpa bukti sah.</li>
-                <li><strong>LAW-04 (Integriti Lejar WORM &amp; Merkle-DAG):</strong> Pemeteraian tindakan kritikal secara append-only tanpa padam sejarah.</li>
-                <li><strong>LAW-05 (Sumpah Kedaulatan LTL):</strong> Pematuhan invarian Logik Temporal Linear <code>I_sub</code> (keizinan pengendali), <code>I_harm</code> (skor kemudaratan <code>&le;</code> ambang), dan <code>I_tot</code> (rekod jejak audit penuh).</li>
-              </ul>
-            </article>
-
-            <article class="card">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag violet">TADBIR URUS BNM RMiT &amp; KAWAL SELIA</span>
               <h3>Penjajaran Risiko Teknologi &amp; Rantaian Jagaan</h3>
               <p>
                 Kawalan tadbir urus operasi, pengasingan kelayakan, daya tahan siber, pengurusan kunci kriptografi, dan pemeteraian log
-                audit append-only diselaraskan dengan rangka kerja <strong>BNM RMiT</strong> (Risk Management in Technology) di samping
-                Akta Keselamatan Siber 2024 [Akta 854] dan PDPA 2010 [Akta 709 / A1727]. Sebarang artifak forensik atau draf NTP kekal
-                sebagai bahan sokongan teknikal yang tertakluk kepada pengesahan peguam bertauliah dan pengauditan pihak ketiga bebas.
+                audit append-only diselaraskan secara reka bentuk dengan rangka kerja <strong>BNM RMiT</strong> (<em>Risk Management in Technology</em>)
+                di samping Akta Keselamatan Siber 2024 [Akta 854] dan PDPA 2010 [Akta 709 / A1727]. Sebarang artifak forensik atau draf NTP kekal
+                sebagai bahan sokongan teknikal yang tertakluk kepada pengesahan peguam bertauliah dan pengauditan pihak ketiga bebas (pintu L4).
+              </p>
+            </article>
+          </div>
+
+          <div id="lima-hukum" class="section-header" style="margin-top:2rem;" data-reveal>
+            <div>
+              <div class="section-eyebrow">PIAGAM ALIF OMEGA-SOVEREIGN v4.0</div>
+              <h2 class="section-title">5 Hukum Mutlak &amp; Sumpah Kedaulatan LTL</h2>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <article class="card holo-card" data-tilt data-reveal>
+              <span class="mono-tag cyan">LAW-01</span>
+              <h3>Autonomi &amp; Kedaulatan Tempatan</h3>
+              <p>Tiada titik kegagalan tunggal awan atau pendedahan kunci rahsia dalam kod klien awam.</p>
+            </article>
+            <article class="card holo-card" data-tilt data-reveal>
+              <span class="mono-tag cyan">LAW-02</span>
+              <h3>Keseimbangan Isotropik Wafq</h3>
+              <p>Simetri agihan beban dan skor kognitif berlandaskan pemalar ajaib <code>M_n = n(n²+1)/2</code>.</p>
+            </article>
+            <article class="card holo-card" data-tilt data-reveal>
+              <span class="mono-tag violet">LAW-03</span>
+              <h3>Ketelusan Epistemik L0–L5</h3>
+              <p>Pemerhatian teknikal tidak boleh disamakan dengan sabitan tanpa bukti yang disahkan secara bebas.</p>
+            </article>
+            <article class="card holo-card" data-tilt data-reveal>
+              <span class="mono-tag violet">LAW-04</span>
+              <h3>Integriti Lejar WORM &amp; Merkle-DAG</h3>
+              <p>Pemeteraian tindakan kritikal secara append-only tanpa memadam atau mengubah sejarah keputusan.</p>
+            </article>
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
+              <span class="mono-tag amber">LAW-05 • SUMPAH KEDAULATAN LTL</span>
+              <h3>Invarian Logik Temporal Linear</h3>
+              <p style="margin-bottom:0;">
+                Pematuhan tiga invarian formal pada setiap jejak ejen: <code>I_sub</code> (keizinan sah pengendali),
+                <code>I_harm</code> (skor kemudaratan <code>&le;</code> ambang), dan <code>I_tot</code> (rekod jejak audit penuh tanpa kelompongan).
               </p>
             </article>
           </div>
@@ -144,8 +226,11 @@
 
     <footer class="site-footer">
       <div class="container">
+        <div class="callout" style="margin-bottom:1.15rem;font-size:0.86rem;">
+          <strong>Penyatuan Entiti &amp; Ketelusan L0–L5:</strong> <code>omega-sovereign-intelligence</code>, <code>tesseraQs</code>, dan <code>QuantumAI Dynamics</code> (termasuk label arkib/makmal dalaman <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). <strong>Tidak berdaftar</strong> dengan SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam. Tahap teknikal: prototaip <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>) — bukan audit pihak ketiga <code>L4</code> atau produksi <code>L5</code>. E-mel rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com">edaizisaidi@gmail.com</a> · GitHub awam diluluskan: <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp; <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+        </div>
         <div class="footer-bottom" style="padding-top:0;border-top:0;">
-          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs — Inisiatif R&amp;D Bebas (Teluk Intan, Perak, Malaysia).</div>
           <div>
             <a href="index.html">Utama</a> ·
             <a href="privacy.html">Privasi</a> ·
@@ -158,5 +243,6 @@
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
     <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/fx.js"></script>
   </body>
 </html>

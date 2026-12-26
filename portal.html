@@ -8,7 +8,7 @@
       name="description"
       content="Panduan pembangun ekosistem tesseraQs: seni bina monorepo ASGI/PLASMA, Command Center React/Vite, Antigravity Bridge, Scribe-Go, Termux ARM64, dan pelan hala tuju Fasa 0–10."
     />
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content="#02040a" />
     <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/portal.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <canvas id="sovereign-bg-canvas" class="sovereign-bg-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
 
     <header class="site-header">
@@ -39,50 +40,67 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <button id="cmd-palette-btn" type="button" class="icon-pill-btn" title="Palet Arahan (Ctrl+K)" aria-label="Buka Palet Arahan">⌘K</button>
+          <button id="theme-cycle-btn" type="button" class="icon-pill-btn" title="Tukar Tema Visual" aria-label="Tukar Tema Visual"><span aria-hidden="true">◈</span><span class="btn-text-desktop"> PRISM</span></button>
+          <button id="fx-toggle-btn" type="button" class="icon-pill-btn hide-sm" title="Togol Kesan Grafik" aria-label="Togol Kesan Grafik">FX: MAX</button>
           <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
-          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false" title="Tukar Bahasa BM / EN">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress-bar" class="scroll-progress-bar"></div></div>
     </header>
 
     <main id="main-content">
       <section class="hero">
-        <div class="container">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>DEVELOPER PORTAL • MONOREPO &amp; EDGE INFRASTRUCTURE</span>
+        <div class="container sub-hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>DEVELOPER PORTAL • MONOREPO &amp; EDGE INFRASTRUCTURE</span>
+            </div>
+            <h1
+              class="gradient-text"
+              data-ms="Portal Pembangun, Orkestrasi Monorepo &amp; Nod Pinggir ARM64"
+              data-en="Developer Portal, Monorepo Orchestration &amp; ARM64 Edge Nodes"
+            >
+              Portal Pembangun, Orkestrasi Monorepo &amp; Nod Pinggir ARM64
+            </h1>
+            <p class="lead">
+              Rujukan kejuruteraan rasmi untuk memulakan himpunan perkhidmatan berdaulat tesseraQs secara tempatan, menyambungkan penyesuai
+              Google Antigravity / Gemini 2.5, mengurus CLI C2 Teluk Intan, dan menjejaki pelan pengeluaran Fasa 0–10.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="docs.html">Teroka 95 Endpoint API</a>
+              <a class="btn btn-secondary" href="index.html#ketersambungan">Hab Ketersambungan Mesh</a>
+              <a class="btn btn-secondary" href="openapi.json">Muat Turun openapi.json</a>
+              <a class="btn btn-secondary" href="index.html#makmal">Buka Makmal Pelayar</a>
+            </div>
           </div>
-          <h1
-            class="gradient-text"
-            data-ms="Portal Pembangun, Orkestrasi Monorepo &amp; Nod Pinggir ARM64"
-            data-en="Developer Portal, Monorepo Orchestration &amp; ARM64 Edge Nodes"
-          >
-            Portal Pembangun, Orkestrasi Monorepo &amp; Nod Pinggir ARM64
-          </h1>
-          <p class="lead">
-            Rujukan kejuruteraan rasmi untuk memulakan himpunan perkhidmatan berdaulat tesseraQs secara tempatan, menyambungkan penyesuai
-            Google Antigravity / Gemini 2.5, mengurus CLI C2 Teluk Intan, dan menjejaki pelan pengeluaran Fasa 0–10.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="docs.html">Teroka 95 Endpoint API</a>
-            <a class="btn btn-secondary" href="index.html#ketersambungan">Hab Ketersambungan Mesh</a>
-            <a class="btn btn-secondary" href="openapi.json">Muat Turun openapi.json</a>
-            <a class="btn btn-secondary" href="index.html#makmal">Buka Makmal Pelayar</a>
-          </div>
+
+          <aside class="viz-stage holo-card" data-reveal>
+            <div class="viz-head">
+              <span class="mono-tag cyan">KONSTELASI SERVIS MONOREPO</span>
+              <span class="mono-tag">:8000 · :8010 · :8080 · :8090 · :5000 · :3000</span>
+            </div>
+            <canvas id="portal-arch-canvas" class="viz-canvas" aria-label="Konstelasi Servis Monorepo"></canvas>
+            <p class="viz-caption">
+              Telemetri topologi perkhidmatan tempatan dan nod pinggir ARM64 merentas kluster R&amp;D tunggal (prototaip L1–L2 / ujian unit dalaman L3; bukan produksi L5).
+            </p>
+          </aside>
         </div>
       </section>
 
       <section>
         <div class="container">
-          <div class="section-header">
+          <div class="section-header" data-reveal>
             <div>
               <div class="section-eyebrow">01 • TOPOLOGI PERKHIDMATAN TEMPATAN</div>
               <h2 class="section-title">Peta Port &amp; Struktur Monorepo</h2>
             </div>
           </div>
 
-          <div class="table-wrap" style="margin-bottom:1.5rem;">
+          <div class="table-wrap holo-card" style="margin-bottom:1.5rem;" data-reveal>
             <table>
               <thead>
                 <tr>
@@ -97,7 +115,7 @@
                   <td><strong>ALIF OMEGA-SOVEREIGN v4.0</strong></td>
                   <td><code>tesseraQs/alif-omega-sovereign-v4</code></td>
                   <td><code>http://127.0.0.1:8000</code></td>
-                  <td>FastAPI ASGI • WAVE2-CERTIFIED (205/205 pytest, 98% liputan), 4D/8D Hypercomplex, LWE, Merkle-DAG &amp; Forensik V-77.</td>
+                  <td>FastAPI ASGI • WAVE2-CERTIFIED (205/205 pytest, 98% liputan dalaman L2–L3), 4D/8D Hypercomplex, LWE (penyelidikan), Merkle-DAG &amp; Forensik V-77.</td>
                 </tr>
                 <tr>
                   <td><strong>PLASMA / ASGI Core</strong></td>
@@ -133,13 +151,13 @@
                   <td><strong>QuantumAI Dynamics Organisation</strong></td>
                   <td><code>tesseraQs/TesseraQs_Organisation</code></td>
                   <td><code>http://127.0.0.1:8090 / K8s</code></td>
-                  <td>100% Go • Multi-Agent DAG, Simulasi Krisis, SDK Go/Python/TS &amp; PQC ML-KEM-1024 / ML-DSA-87.</td>
+                  <td>100% Go • Multi-Agent DAG, Simulasi Krisis, SDK Go/Python/TS &amp; reka bentuk sasaran PQC (ML-KEM-1024 / ML-DSA-87 dalam pelan).</td>
                 </tr>
                 <tr>
                   <td><strong>OMEGA-313 Swarm &amp; 50 Modul Alpha</strong></td>
                   <td><code>Omega-Sovereign-Master / GUI / Prompts</code></td>
                   <td><code>Edge / HQS-TLS</code></td>
-                  <td>Orkestrasi Layer 2–5, WasmForge, 50 Modul Perusahaan &amp; HQS-TLS X25519-ML-KEM-768.</td>
+                  <td>Orkestrasi Layer 2–5, WasmForge, 50 Modul Perusahaan &amp; reka bentuk HQS-TLS X25519-ML-KEM-768 (eksperimen).</td>
                 </tr>
                 <tr>
                   <td><strong>OMEGA C2 Edge Listener</strong></td>
@@ -157,8 +175,8 @@
             </table>
           </div>
 
-          <div class="grid-2">
-            <article class="card">
+          <div class="bento-grid">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag cyan">PELANCAR BERSEPADU WINDOWS / POWERSHELL</span>
               <h3>Mula Pantas &amp; Ujian Automatik</h3>
               <div class="pre-wrap">
@@ -177,7 +195,7 @@ copy .env.example .env
               </div>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag violet">CLI KEDAULATAN (TESSERA_CLI.PY)</span>
               <h3>Arahan Pengurusan Nod &amp; Audit Jauh</h3>
               <div class="pre-wrap">
@@ -202,15 +220,15 @@ sh verify_defense.sh</pre>
 
       <section>
         <div class="container">
-          <div class="section-header">
+          <div class="section-header" data-reveal>
             <div>
               <div class="section-eyebrow">02 • SENI BINA HIBRID ANTIGRAVITY &amp; TERMUX EDGE</div>
               <h2 class="section-title">Integrasi Gemini Terkawal &amp; Rangkaian Pinggir POSIX</h2>
             </div>
           </div>
 
-          <div class="grid-2">
-            <article class="card">
+          <div class="bento-grid">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag">INTEGRASI ANTIGRAVITY + GEMINI</span>
               <h3>Prinsip Konteks Terbatas (Phase 8)</h3>
               <ul>
@@ -221,7 +239,7 @@ sh verify_defense.sh</pre>
               </ul>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag cyan">NOD PINGGIR TERMUX ARM64 POSIX</span>
               <h3>Rantaian Alatan Tanpa NDK</h3>
               <ul>
@@ -231,30 +249,30 @@ sh verify_defense.sh</pre>
                 <li><code>gemini_termux.py</code> — Klien REST tulen berasaskan pustaka standard <code>urllib.request</code> tanpa pergantungan berat.</li>
               </ul>
             </article>
-          </div>
 
-          <article class="card" style="margin-top:1.15rem;">
-            <span class="mono-tag violet">ANDROID IDE v2.0 &amp; KESELAMATAN CORS LOOPBACK</span>
-            <h3>Pasangan Antigravity Android IDE v2.0 &amp; Keselamatan CORS Loopback</h3>
-            <ul>
-              <li><strong>Profil Pasangan JSON Sekali Salin:</strong> Operator boleh menyalin profil pasangan ekosistem dalam format JSON terus daripada <a href="index.html#ketersambungan">Hab Ketersambungan Mesh</a> (<code>index.html#ketersambungan</code>) bagi memautkan URL gerbang tempatan (<code>:8000</code>, <code>:8010</code>, <code>:8080</code>, <code>:5000</code>), manifes attestasi, dan sijil Root CA ke klien <strong>Antigravity Android IDE v2.0</strong> tanpa sebarang kunci rahsia terbina dalam.</li>
-              <li><strong>Penstriman SSE Bertaip (<code>:8010/api/bridge/stream</code>):</strong> Klien mudah alih dan konsol web berinteraksi melalui aliran Server-Sent Events berstruktur (<code>thought</code>, <code>content</code>, <code>done</code>, <code>error</code>) dengan probe kesediaan <code>GET :8010/api/health</code> untuk orkestrasi alatan ejen dan Proceed Gate secara masa nyata.</li>
-              <li><strong>Probe Loopback Atas Permintaan Operator Sahaja (0 Ralat Konsol):</strong> Demi mematuhi dasar keselamatan pelayar dan sempadan CORS loopback, muatan halaman awam hanya mencapai manifes same-origin HTTPS (<code>attestation/ecosystem_manifest.json</code>) dan <em>tidak</em> menyapu port <code>127.0.0.1</code> secara automatik. Imbasan nod tempatan hanya dijalankan apabila operator menekan butang imbas secara eksplisit — mengekalkan pemuatan awam pada <strong>0 ralat konsol</strong> dan mengekalkan fallback deterministik pelayar sepenuhnya.</li>
-            </ul>
-          </article>
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
+              <span class="mono-tag violet">ANDROID IDE v2.0 &amp; KESELAMATAN CORS LOOPBACK</span>
+              <h3>Pasangan Antigravity Android IDE v2.0 &amp; Keselamatan CORS Loopback</h3>
+              <ul>
+                <li><strong>Profil Pasangan JSON Sekali Salin:</strong> Operator boleh menyalin profil pasangan ekosistem dalam format JSON terus daripada <a href="index.html#ketersambungan">Hab Ketersambungan Mesh</a> (<code>index.html#ketersambungan</code>) bagi memautkan URL gerbang tempatan (<code>:8000</code>, <code>:8010</code>, <code>:8080</code>, <code>:5000</code>), manifes attestasi, dan sijil Root CA ke klien <strong>Antigravity Android IDE v2.0</strong> tanpa sebarang kunci rahsia terbina dalam.</li>
+                <li><strong>Penstriman SSE Bertaip (<code>:8010/api/bridge/stream</code>):</strong> Klien mudah alih dan konsol web berinteraksi melalui aliran Server-Sent Events berstruktur (<code>thought</code>, <code>content</code>, <code>done</code>, <code>error</code>) dengan probe kesediaan <code>GET :8010/api/health</code> untuk orkestrasi alatan ejen dan Proceed Gate secara masa nyata.</li>
+                <li><strong>Probe Loopback Atas Permintaan Operator Sahaja (0 Ralat Konsol):</strong> Demi mematuhi dasar keselamatan pelayar dan sempadan CORS loopback, muatan halaman awam hanya mencapai manifes same-origin HTTPS (<code>attestation/ecosystem_manifest.json</code>) dan <em>tidak</em> menyapu port <code>127.0.0.1</code> secara automatik. Imbasan nod tempatan hanya dijalankan apabila operator menekan butang imbas secara eksplisit — mengekalkan pemuatan awam pada <strong>0 ralat konsol</strong> dan mengekalkan fallback deterministik pelayar sepenuhnya.</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
       <section>
         <div class="container">
-          <div class="section-header">
+          <div class="section-header" data-reveal>
             <div>
               <div class="section-eyebrow">03 • PELAN HALA TUJU PELAKSANAAN</div>
               <h2 class="section-title">Penjejak Fasa Kejuruteraan (Fasa 0 – Fasa 10)</h2>
             </div>
           </div>
 
-          <div class="table-wrap">
+          <div class="table-wrap holo-card" data-reveal>
             <table>
               <thead>
                 <tr>
@@ -282,8 +300,11 @@ sh verify_defense.sh</pre>
 
     <footer class="site-footer">
       <div class="container">
+        <div class="callout" style="margin-bottom:1.15rem;font-size:0.86rem;">
+          <strong>Penyatuan Entiti &amp; Ketelusan L0–L5:</strong> <code>omega-sovereign-intelligence</code>, <code>tesseraQs</code>, dan <code>QuantumAI Dynamics</code> (termasuk label arkib/makmal dalaman <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). <strong>Tidak berdaftar</strong> dengan SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam. Tahap teknikal: prototaip <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>) — bukan audit pihak ketiga <code>L4</code> atau produksi <code>L5</code>. E-mel rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com">edaizisaidi@gmail.com</a> · GitHub awam diluluskan: <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp; <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+        </div>
         <div class="footer-bottom" style="padding-top:0;border-top:0;">
-          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs — Inisiatif R&amp;D Bebas (Teluk Intan, Perak, Malaysia).</div>
           <div>
             <a href="index.html">Utama</a> ·
             <a href="docs.html">API &amp; OpenAPI</a> ·
@@ -299,5 +320,6 @@ sh verify_defense.sh</pre>
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
     <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/fx.js"></script>
   </body>
 </html>

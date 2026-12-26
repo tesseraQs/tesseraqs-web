@@ -13,7 +13,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. 4D -> 3D Tesseract Hypercube Interactive Canvas
+     1. 4-Mode Interactive Hyper-Polytope Observatory Engine
      ------------------------------------------------------------------------ */
   function initTesseractCanvas() {
     const canvas = document.getElementById('tesseract-canvas');
@@ -21,23 +21,72 @@
     const ctx = canvas.getContext('2d');
     const toggleBtn = document.getElementById('tesseract-toggle-btn');
     const orderDisplay = document.getElementById('hero-wafq-readout');
+    const modeButtons = document.querySelectorAll('[data-poly-mode]');
 
-    let paused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const PALETTES = {
+      aether: {
+        primary: '#00f0ff',
+        secondary: '#a855f7',
+        tertiary: '#818cf8',
+        accent: '#f5b942',
+        core: '#e0f2fe',
+        glow: 'rgba(0, 240, 255, 0.22)',
+        ring: 'rgba(168, 85, 247, 0.26)',
+      },
+      gold: {
+        primary: '#fbbf24',
+        secondary: '#10b981',
+        tertiary: '#38bdf8',
+        accent: '#f59e0b',
+        core: '#fef3c7',
+        glow: 'rgba(251, 191, 36, 0.24)',
+        ring: 'rgba(16, 185, 129, 0.26)',
+      },
+      omega: {
+        primary: '#fb7185',
+        secondary: '#f59e0b',
+        tertiary: '#38bdf8',
+        accent: '#e879f9',
+        core: '#ffe4e6',
+        glow: 'rgba(251, 113, 133, 0.24)',
+        ring: 'rgba(245, 158, 11, 0.26)',
+      },
+    };
+
+    function getThemeName() {
+      const t = document.documentElement.getAttribute('data-theme') || 'aether';
+      return PALETTES[t] ? t : 'aether';
+    }
+    function isLiteFx() {
+      return (document.documentElement.getAttribute('data-fx') || 'max') === 'lite';
+    }
+    function prefersReduced() {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    let palette = PALETTES[getThemeName()];
+    let userPaused = prefersReduced();
+    let mode = 'tesseract';
     let angleXW = 0.55;
     let angleYW = 0.35;
     let angleXY = 0.25;
+    let time = 0;
+    let zoom = 1;
+    let targetZoom = 1;
     let dragging = false;
+    let dragDist = 0;
     let lastX = 0;
     let lastY = 0;
+    let cursorNX = 0;
+    let cursorNY = 0;
+    let cursorActive = false;
+    let rafId = 0;
+    const shockwaves = [];
 
+    // 4D Tesseract topology
     const vertices = [];
     for (let i = 0; i < 16; i += 1) {
-      vertices.push([
-        i & 1 ? 1 : -1,
-        i & 2 ? 1 : -1,
-        i & 4 ? 1 : -1,
-        i & 8 ? 1 : -1,
-      ]);
+      vertices.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
     }
     const edges = [];
     for (let a = 0; a < 16; a += 1) {
@@ -47,11 +96,71 @@
       }
     }
 
+    // Orbiting telemetry particles
+    const particles = Array.from({ length: 36 }, (_, i) => ({
+      angle: (i / 36) * Math.PI * 2,
+      radius: 0.78 + (i % 5) * 0.085,
+      tilt: ((i % 7) - 3) * 0.22,
+      speed: 0.004 + (i % 4) * 0.0018,
+      size: 1.4 + (i % 3) * 0.9,
+      alt: i % 2 === 0,
+    }));
+
+    // 8D Cayley-Dickson Octonion / Fano-plane star geometry
+    const octVerts = [];
+    for (let i = 0; i < 8; i += 1) {
+      const a = (i / 8) * Math.PI * 2;
+      octVerts.push([Math.cos(a), Math.sin(a), Math.cos(a * 3) * 0.55, Math.sin(a * 2) * 0.7]);
+    }
+    const octOuter = [];
+    for (let i = 0; i < 8; i += 1) {
+      const a = ((i + 0.5) / 8) * Math.PI * 2;
+      octOuter.push([Math.cos(a) * 1.25, Math.sin(a) * 1.25, Math.sin(a * 3) * 0.5, Math.cos(a * 2) * 0.65]);
+    }
+    const fanoTriples = [
+      [0, 1, 3],
+      [1, 2, 4],
+      [2, 3, 5],
+      [3, 4, 6],
+      [4, 5, 0],
+      [5, 6, 1],
+      [6, 0, 2],
+    ];
+
+    // 3D Lattice grid nodes (5x5x4)
+    const latticePts = [];
+    const LX = 5;
+    const LY = 5;
+    const LZ = 3;
+    for (let ix = 0; ix < LX; ix += 1) {
+      for (let iy = 0; iy < LY; iy += 1) {
+        for (let iz = 0; iz < LZ; iz += 1) {
+          latticePts.push([
+            ((ix / (LX - 1)) - 0.5) * 1.9,
+            ((iy / (LY - 1)) - 0.5) * 1.9,
+            ((iz / (LZ - 1)) - 0.5) * 1.25,
+            ix,
+            iy,
+            iz,
+          ]);
+        }
+      }
+    }
+
+    function canAnimateContinuously() {
+      return !userPaused && !isLiteFx() && !document.hidden;
+    }
+
     function resize() {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+      const nextW = Math.max(280, Math.floor((rect.width || 360) * dpr));
+      const nextH = Math.max(240, Math.floor((rect.height || 300) * dpr));
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
+      drawFrame();
     }
 
     function project4D(v) {
@@ -77,55 +186,80 @@
       x = nx;
       y = ny;
 
-      const dist4 = 2.6;
+      const dist4 = 2.65;
       const wScale = 1 / (dist4 - w);
       const x3 = x * wScale;
       const y3 = y * wScale;
       const z3 = z * wScale;
 
-      const dist3 = 2.8;
+      const dist3 = 2.85;
       const zScale = 1 / (dist3 - z3);
-      return {
-        x: x3 * zScale,
-        y: y3 * zScale,
-        depth: wScale * zScale,
-      };
+      return { x: x3 * zScale, y: y3 * zScale, depth: wScale * zScale };
     }
 
-    function drawFrame() {
-      const w = canvas.width;
-      const h = canvas.height;
-      const scale = Math.min(w, h) * 0.56;
-      const cx = w / 2;
-      const cy = h / 2;
-
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
-      ctx.lineWidth = 1;
+    function drawAuraAndRings(cx, cy, minDim) {
+      const aura = ctx.createRadialGradient(cx, cy, minDim * 0.02, cx, cy, minDim * 0.48);
+      aura.addColorStop(0, palette.glow);
+      aura.addColorStop(0.55, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(cx, cy, Math.min(w, h) * 0.44, 0, Math.PI * 2);
+      ctx.arc(cx, cy, minDim * 0.48, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = palette.ring;
+      ctx.lineWidth = Math.max(1, minDim * 0.0028);
+      ctx.beginPath();
+      ctx.arc(cx, cy, minDim * 0.43 * Math.min(1.18, Math.max(0.84, zoom)), 0, Math.PI * 2);
       ctx.stroke();
+
+      ctx.save();
+      ctx.setLineDash([4, 8]);
+      ctx.globalAlpha = 0.55;
+      ctx.strokeStyle = palette.primary;
+      ctx.beginPath();
+      ctx.arc(cx, cy, minDim * 0.34, time * 0.25, time * 0.25 + Math.PI * 1.45);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawParticles(cx, cy, minDim) {
+      particles.forEach((pt, idx) => {
+        const ang = pt.angle + time * (0.45 + (idx % 3) * 0.12);
+        const rx = Math.cos(ang) * pt.radius * minDim * 0.46 * zoom;
+        const ry = Math.sin(ang) * Math.cos(pt.tilt) * pt.radius * minDim * 0.34 * zoom + Math.sin(ang * 2) * pt.tilt * minDim * 0.08;
+        ctx.fillStyle = pt.alt ? palette.primary : palette.secondary;
+        ctx.globalAlpha = 0.42 + 0.35 * Math.sin(ang + idx);
+        ctx.beginPath();
+        ctx.arc(cx + rx, cy + ry, pt.size * (minDim / 420), 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function drawTesseract(cx, cy, scale) {
+      const innerAura = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 0.35);
+      innerAura.addColorStop(0, palette.glow);
+      innerAura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = innerAura;
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * 0.35, 0, Math.PI * 2);
+      ctx.fill();
 
       const projected = vertices.map((v) => {
         const p = project4D(v);
-        return {
-          px: cx + p.x * scale,
-          py: cy + p.y * scale,
-          depth: p.depth,
-          isInner: v[3] < 0,
-        };
+        return { px: cx + p.x * scale, py: cy + p.y * scale, depth: p.depth, isInner: v[3] < 0 };
       });
 
       edges.forEach(([a, b]) => {
         const pa = projected[a];
         const pb = projected[b];
         const grad = ctx.createLinearGradient(pa.px, pa.py, pb.px, pb.py);
-        grad.addColorStop(0, pa.isInner ? '#c084fc' : '#22d3ee');
-        grad.addColorStop(1, pb.isInner ? '#818cf8' : '#38bdf8');
+        grad.addColorStop(0, pa.isInner ? palette.secondary : palette.primary);
+        grad.addColorStop(1, pb.isInner ? palette.tertiary : palette.accent);
+        const avgD = (pa.depth + pb.depth) * 0.5;
         ctx.strokeStyle = grad;
-        ctx.lineWidth = Math.max(1.1, ((pa.depth + pb.depth) * 0.5) * 4.5);
-        ctx.globalAlpha = 0.78;
+        ctx.lineWidth = Math.max(1.15, avgD * 5.1);
+        ctx.globalAlpha = Math.min(0.95, 0.35 + avgD * 2.2);
         ctx.beginPath();
         ctx.moveTo(pa.px, pa.py);
         ctx.lineTo(pb.px, pb.py);
@@ -134,48 +268,338 @@
 
       ctx.globalAlpha = 1;
       projected.forEach((p) => {
-        ctx.fillStyle = p.isInner ? '#e0e7ff' : '#67e8f9';
+        const r = Math.max(2.3, p.depth * 9.2);
+        ctx.fillStyle = p.isInner ? palette.secondary : palette.primary;
+        ctx.globalAlpha = 0.28;
         ctx.beginPath();
-        ctx.arc(p.px, p.py, Math.max(2.2, p.depth * 8.5), 0, Math.PI * 2);
+        ctx.arc(p.px, p.py, r * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = palette.core;
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, r * 0.85, 0, Math.PI * 2);
         ctx.fill();
       });
     }
 
+    function drawOctonion(cx, cy, scale) {
+      const innerP = octVerts.map((v) => {
+        const p = project4D(v);
+        return { px: cx + p.x * scale * 0.85, py: cy + p.y * scale * 0.85, depth: p.depth };
+      });
+      const outerP = octOuter.map((v) => {
+        const p = project4D([v[0], v[1], v[2], v[3] * Math.cos(time * 0.6)]);
+        return { px: cx + p.x * scale * 0.92, py: cy + p.y * scale * 0.92, depth: p.depth };
+      });
+
+      // Fano-plane energy rings
+      fanoTriples.forEach((tri, idx) => {
+        const a = innerP[tri[0]];
+        const b = innerP[tri[1]];
+        const c = innerP[tri[2]];
+        ctx.strokeStyle = idx % 2 === 0 ? palette.primary : palette.secondary;
+        ctx.lineWidth = Math.max(1.2, ((a.depth + b.depth + c.depth) / 3) * 4.4);
+        ctx.globalAlpha = 0.56;
+        ctx.beginPath();
+        ctx.moveTo(a.px, a.py);
+        ctx.lineTo(b.px, b.py);
+        ctx.lineTo(c.px, c.py);
+        ctx.closePath();
+        ctx.stroke();
+      });
+
+      // E8-inspired star chord filaments
+      for (let i = 0; i < 8; i += 1) {
+        const p1 = innerP[i];
+        const p2 = outerP[i];
+        const p3 = outerP[(i + 3) % 8];
+        const grad = ctx.createLinearGradient(p1.px, p1.py, p2.px, p2.py);
+        grad.addColorStop(0, palette.accent);
+        grad.addColorStop(1, palette.tertiary);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.moveTo(p1.px, p1.py);
+        ctx.lineTo(p2.px, p2.py);
+        ctx.lineTo(p3.px, p3.py);
+        ctx.stroke();
+      }
+
+      // Fano central ring
+      ctx.globalAlpha = 0.45;
+      ctx.strokeStyle = palette.accent;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, scale * 0.42, scale * 0.24, angleXY, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      [...innerP, ...outerP].forEach((p, idx) => {
+        ctx.fillStyle = idx < 8 ? palette.primary : palette.accent;
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, Math.max(2.6, p.depth * 10), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = palette.core;
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, Math.max(1.2, p.depth * 4.5), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawTorusKnot(cx, cy, scale) {
+      const segs = 180;
+      const pOrder = 3;
+      const qOrder = 7;
+      const pts = [];
+      for (let i = 0; i <= segs; i += 1) {
+        const t = (i / segs) * Math.PI * 2;
+        const pulse = 1 + 0.09 * Math.sin(qOrder * t + time * 1.4);
+        const rad = (0.64 + 0.28 * Math.cos(qOrder * t)) * pulse;
+        const x = rad * Math.cos(pOrder * t);
+        const y = rad * Math.sin(pOrder * t);
+        const z = 0.34 * Math.sin(qOrder * t) * Math.cos(time * 0.35);
+        const w = 0.26 * Math.cos(qOrder * t * 0.618 + time * 0.5);
+        const pr = project4D([x, y, z, w]);
+        pts.push({ px: cx + pr.x * scale * 1.15, py: cy + pr.y * scale * 1.15, depth: pr.depth, t });
+      }
+
+      for (let i = 0; i < segs; i += 1) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        const phase = (Math.sin(a.t * 3 - time * 1.6) + 1) * 0.5;
+        ctx.strokeStyle = phase > 0.62 ? palette.primary : phase > 0.3 ? palette.secondary : palette.accent;
+        ctx.lineWidth = Math.max(1.4, ((a.depth + b.depth) * 0.5) * 9.5);
+        ctx.globalAlpha = Math.min(0.95, 0.3 + phase * 0.65);
+        ctx.beginPath();
+        ctx.moveTo(a.px, a.py);
+        ctx.lineTo(b.px, b.py);
+        ctx.stroke();
+      }
+      // Harmonic crests every 15 segments
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < segs; i += 15) {
+        const a = pts[i];
+        ctx.fillStyle = palette.core;
+        ctx.beginPath();
+        ctx.arc(a.px, a.py, Math.max(2.2, a.depth * 7.2), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawLattice(cx, cy, scale) {
+      const projected = latticePts.map(([x, y, z, ix, iy, iz]) => {
+        const p0 = project4D([x, y, z, Math.sin(time + ix * 0.6 + iy * 0.4) * 0.22]);
+        let px = cx + p0.x * scale * 0.92;
+        let py = cy + p0.y * scale * 0.92;
+        let boost = 0;
+        if (cursorActive) {
+          const mx = cx + cursorNX * scale * 0.55;
+          const my = cy + cursorNY * scale * 0.55;
+          const dx = px - mx;
+          const dy = py - my;
+          const d = Math.hypot(dx, dy) || 1;
+          const field = Math.max(0, 1 - d / (scale * 0.55));
+          px += (dx / d) * field * scale * 0.14;
+          py += (dy / d) * field * scale * 0.14;
+          boost = field;
+        }
+        return { px, py, depth: p0.depth, ix, iy, iz, boost };
+      });
+
+      const idxOf = (ix, iy, iz) => ix * (LY * LZ) + iy * LZ + iz;
+      projected.forEach((p) => {
+        const links = [];
+        if (p.ix + 1 < LX) links.push(projected[idxOf(p.ix + 1, p.iy, p.iz)]);
+        if (p.iy + 1 < LY) links.push(projected[idxOf(p.ix, p.iy + 1, p.iz)]);
+        if (p.iz + 1 < LZ) links.push(projected[idxOf(p.ix, p.iy, p.iz + 1)]);
+        links.forEach((q) => {
+          const b = Math.max(p.boost, q.boost);
+          ctx.strokeStyle = b > 0.25 ? palette.accent : p.iz === 1 ? palette.primary : palette.tertiary;
+          ctx.lineWidth = Math.max(0.9, ((p.depth + q.depth) * 0.5) * 3.4 + b * 1.8);
+          ctx.globalAlpha = Math.min(0.92, 0.26 + b * 0.55 + p.iz * 0.1);
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(q.px, q.py);
+          ctx.stroke();
+        });
+      });
+
+      ctx.globalAlpha = 1;
+      projected.forEach((p) => {
+        const r = Math.max(2, p.depth * 6.5 + p.boost * 4);
+        ctx.fillStyle = p.boost > 0.25 ? palette.accent : p.iz === 2 ? palette.primary : palette.secondary;
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawShockwaves(minDim) {
+      for (let i = shockwaves.length - 1; i >= 0; i -= 1) {
+        const sw = shockwaves[i];
+        sw.r += minDim * 0.025;
+        sw.alpha -= 0.032;
+        if (sw.alpha <= 0) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = sw.alpha;
+        ctx.strokeStyle = palette.primary;
+        ctx.lineWidth = Math.max(1.5, minDim * 0.006 * sw.alpha);
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawFrame() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const minDim = Math.min(w, h);
+      const scale = minDim * 0.56 * zoom;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.clearRect(0, 0, w, h);
+      drawAuraAndRings(cx, cy, minDim);
+      drawParticles(cx, cy, minDim);
+
+      if (mode === 'octonion') drawOctonion(cx, cy, scale);
+      else if (mode === 'torus') drawTorusKnot(cx, cy, scale);
+      else if (mode === 'lattice') drawLattice(cx, cy, scale);
+      else drawTesseract(cx, cy, scale);
+
+      drawShockwaves(minDim);
+    }
+
+    function scheduleTick() {
+      if (rafId) return;
+      if (!canAnimateContinuously() && shockwaves.length === 0 && Math.abs(zoom - targetZoom) < 0.002) {
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
     function tick() {
-      if (!paused && !dragging) {
+      rafId = 0;
+      zoom += (targetZoom - zoom) * 0.14;
+      if (canAnimateContinuously() && !dragging) {
         angleXW += 0.008;
         angleYW += 0.0055;
-        angleXY += 0.004;
+        angleXY += 0.0038;
+        time += 0.018;
       }
       drawFrame();
-      requestAnimationFrame(tick);
+      scheduleTick();
     }
+
+    const modeReadouts = {
+      tesseract: '4D Tesseract • Wafq 9×9 (M = 369)',
+      octonion: '8D Oktinion • Cayley-Dickson Fano-7',
+      torus: 'Wafq 369 Torus Knot • (M = 25,121,889)',
+      lattice: '3D Lattice Field • Medan Kursor Aktif',
+    };
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.getAttribute('data-poly-mode') || 'tesseract';
+        mode = nextMode;
+        modeButtons.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+        if (orderDisplay && modeReadouts[mode]) orderDisplay.textContent = modeReadouts[mode];
+        shockwaves.push({ x: canvas.width / 2, y: canvas.height / 2, r: 10, alpha: 0.9 });
+        drawFrame();
+        scheduleTick();
+      });
+    });
 
     canvas.addEventListener('pointerdown', (e) => {
       dragging = true;
+      dragDist = 0;
       lastX = e.clientX;
       lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_err) { /* ignore */ }
+      }
     });
     canvas.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        cursorNX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        cursorNY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        cursorActive = true;
+      }
+      if (!dragging) {
+        if (mode === 'lattice' && !canAnimateContinuously()) drawFrame();
+        return;
+      }
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
+      dragDist += Math.hypot(dx, dy);
       lastX = e.clientX;
       lastY = e.clientY;
       angleXW += dx * 0.01;
       angleYW += dy * 0.01;
+      drawFrame();
     });
-    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointerleave', () => {
+      cursorActive = false;
+      if (mode === 'lattice' && !canAnimateContinuously()) drawFrame();
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (dragging && dragDist < 6) {
+        const rect = canvas.getBoundingClientRect();
+        const sx = canvas.width / Math.max(1, rect.width);
+        const sy = canvas.height / Math.max(1, rect.height);
+        shockwaves.push({ x: (e.clientX - rect.left) * sx, y: (e.clientY - rect.top) * sy, r: 8, alpha: 0.95 });
+        scheduleTick();
+      }
+      dragging = false;
+    });
     canvas.addEventListener('pointercancel', () => { dragging = false; });
+    canvas.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        targetZoom = Math.min(1.65, Math.max(0.62, targetZoom - e.deltaY * 0.0012));
+        if (!canAnimateContinuously()) {
+          zoom = targetZoom;
+          drawFrame();
+        } else {
+          scheduleTick();
+        }
+      },
+      { passive: false }
+    );
 
     if (toggleBtn) {
-      toggleBtn.textContent = paused ? 'Sambung Animasi' : 'Jeda Animasi';
+      const syncBtn = () => {
+        toggleBtn.textContent = userPaused || isLiteFx() ? 'Sambung Animasi' : 'Jeda Animasi';
+      };
+      syncBtn();
       toggleBtn.addEventListener('click', () => {
-        paused = !paused;
-        toggleBtn.textContent = paused ? 'Sambung Animasi' : 'Jeda Animasi';
+        userPaused = !userPaused;
+        syncBtn();
+        if (canAnimateContinuously()) scheduleTick();
+        else drawFrame();
       });
     }
+
+    document.addEventListener('tessera:theme-changed', () => {
+      palette = PALETTES[getThemeName()];
+      if (toggleBtn) toggleBtn.textContent = userPaused || isLiteFx() ? 'Sambung Animasi' : 'Jeda Animasi';
+      drawFrame();
+      scheduleTick();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (canAnimateContinuously()) scheduleTick();
+    });
 
     if (orderDisplay) {
       const orders = [
@@ -186,16 +610,20 @@
       ];
       let idx = 0;
       setInterval(() => {
-        if (!paused) {
+        if (canAnimateContinuously()) {
           idx = (idx + 1) % orders.length;
           orderDisplay.textContent = orders[idx];
         }
-      }, 3200);
+      }, 3600);
     }
 
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
     window.addEventListener('resize', resize);
     resize();
-    requestAnimationFrame(tick);
+    scheduleTick();
   }
 
   /* ------------------------------------------------------------------------
@@ -240,7 +668,7 @@
             const tagCls = isOnline ? '' : isOffline ? 'amber' : 'cyan';
             const statusLabel = isOnline ? 'ONLINE' : isOffline ? 'FALLBACK PELAYAR' : 'SEDIA IMBAS';
             return `
-              <article class="node-card ${cardCls}">
+              <article class="node-card holo-card ${cardCls}">
                 <div>
                   <div class="node-head">
                     <strong style="color:#fff;font-size:0.93rem;">${esc(n.name)}</strong>
@@ -269,7 +697,7 @@
         repoGrid.innerHTML = st.manifest.repositories
           .map(
             (r) => `
-            <article class="repo-card">
+            <article class="repo-card holo-card">
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
                   <span class="mono-tag ${r.visibility === 'public' ? '' : 'cyan'}">${esc(r.visibility.toUpperCase())}</span>
@@ -636,7 +1064,7 @@
       grid.innerHTML = filtered
         .map(
           (m) => `
-          <article class="card card-hover">
+          <article class="card card-hover holo-card">
             <div style="display:flex;justify-content:space-between;gap:0.4rem;flex-wrap:wrap;">
               <span class="mono-tag cyan">${esc(m.level)}</span>
               <span class="mono-tag violet">${esc((m.repo || '').replace('tesseraQs/', ''))}</span>
@@ -774,6 +1202,7 @@
       detailModule.textContent = s.module;
       detailSummary.textContent = s.summary;
       detailInv.textContent = s.invariant;
+      document.dispatchEvent(new CustomEvent('tessera:pipeline-change', { detail: { index: idx, stage: s } }));
     }
 
     track.innerHTML = stages
@@ -822,6 +1251,7 @@
         const cur = palNodes[idx];
         const mir = palNodes[mirrorIdx];
         palOut.innerHTML = `<strong>Nodus ${esc(cur.id)} (${esc(cur.label)}):</strong> ${esc(cur.desc)} <span class="mono-tag cyan" style="margin-left:8px;">Pasangan Cermin: ${esc(mir.id)} (${esc(mir.label)})</span>`;
+        document.dispatchEvent(new CustomEvent('tessera:palindrome-change', { detail: { index: idx, label: cur.label, id: cur.id } }));
       };
       palRow.querySelectorAll('.pal-node').forEach((b) => {
         b.addEventListener('click', () => updatePal(Number(b.getAttribute('data-pal'))));
@@ -845,6 +1275,7 @@
         const target = btn.getAttribute('data-lab-tab');
         tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
         panels.forEach((p) => p.classList.toggle('active', p.id === target));
+        document.dispatchEvent(new CustomEvent('tessera:lab-tab-changed', { detail: { tabId: target } }));
       });
     });
 
@@ -861,6 +1292,12 @@
       if (!wafqOrderInp || !wafqGridWrap || !wafqSummary) return;
       const order = Math.max(3, Math.min(369, parseInt(wafqOrderInp.value, 10) || 9));
       wafqOrderInp.value = String(order);
+      document.querySelectorAll('[data-wafq-preset]').forEach((b) => {
+        const isMatch = Number(b.getAttribute('data-wafq-preset')) === order;
+        b.classList.toggle('btn-primary', isMatch);
+        b.classList.toggle('btn-secondary', !isMatch);
+        b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
       const rawVec = (wafqVecInp ? wafqVecInp.value : '0.85, -0.42, 0.65')
         .split(',')
         .map((x) => parseFloat(x.trim()))
@@ -916,6 +1353,17 @@
         })
         .join('');
       wafqGridWrap.innerHTML = `<table class="wafq-table" aria-label="Paparan Matriks Wafq">${rowsHtml}</table>`;
+      document.dispatchEvent(
+        new CustomEvent('tessera:wafq-computed', {
+          detail: {
+            order,
+            magicConstant: sym.magicConstant,
+            matrix: res.wafq,
+            energy: res.tensorEnergy,
+            vector: vec,
+          },
+        })
+      );
     }
 
     document.querySelectorAll('[data-wafq-preset]').forEach((btn) => {
@@ -938,6 +1386,9 @@
     const cmidOut = document.getElementById('cmid-output');
     const entropySlider = document.getElementById('entropy-noise-slider');
     const entropyOut = document.getElementById('entropy-output');
+
+    let lastCmidDetail = { psy: 0.05, nested: 0.05, asym: 0.05, totalThreat: 0.05, verdict: 'CLEAR' };
+    let lastEntropyVal = 0.004;
 
     async function renderCMID() {
       if (!cmidInput || !cmidOut) return;
@@ -980,6 +1431,14 @@
         ${flagsHtml}
         <pre style="margin-top:0.75rem;">${esc(JSON.stringify(res.threatDecision, null, 2))}</pre>
       `;
+      lastCmidDetail = {
+        psy: res.psyScore,
+        nested: res.nestedScore,
+        asym: res.asymScore,
+        totalThreat: res.totalThreat,
+        verdict: res.verdict,
+      };
+      document.dispatchEvent(new CustomEvent('tessera:cmid-evaluated', { detail: { ...lastCmidDetail, entropy: lastEntropyVal } }));
     }
 
     function renderEntropy() {
@@ -995,6 +1454,8 @@
           Entropi Shannon H = <strong>${evalRes.shannonEntropy}</strong> (Ambang ε = ${evalRes.threshold}) • Kepastian: ${(evalRes.certaintyLevel * 100).toFixed(1)}%
         </div>
       `;
+      lastEntropyVal = evalRes.shannonEntropy;
+      document.dispatchEvent(new CustomEvent('tessera:cmid-evaluated', { detail: { ...lastCmidDetail, entropy: lastEntropyVal } }));
     }
 
     document.querySelectorAll('[data-cmid-preset]').forEach((btn) => {
@@ -1215,6 +1676,11 @@
           <span class="mono-tag ${res.revocationAllowed ? 'violet' : 'amber'}">${esc(res.verdict)}</span>
         </div>
       `;
+      document.dispatchEvent(
+        new CustomEvent('tessera:bft-updated', {
+          detail: { votes: votes.slice(), yesCount: res.approvals, allowed: res.revocationAllowed },
+        })
+      );
     }
     if (bftGrid) {
       if (bftApprover1) bftApprover1.addEventListener('input', renderBFT);
@@ -1254,6 +1720,19 @@
           </div>
           <pre>${esc(JSON.stringify(res, null, 2))}</pre>
         `;
+        document.dispatchEvent(
+          new CustomEvent('tessera:hypercomplex-computed', {
+            detail: {
+              algebra: res.algebra,
+              op,
+              dimension: res.dimension,
+              normA: res.normA,
+              normB: res.normB,
+              normResult: res.normResult,
+              result: res.result,
+            },
+          })
+        );
       } catch (err) {
         hcOut.innerHTML = `<div class="callout warn">${esc(err.message)}</div>`;
       }
@@ -1602,7 +2081,7 @@
         consensusGrid.innerHTML = consEntry.data.records
           .map(
             (rec) => `
-            <article class="card">
+            <article class="card holo-card">
               <span class="mono-tag">${esc(rec.zkp_status)}</span>
               <h3>${esc(rec.role)}</h3>
               <p style="font-family:var(--mono);font-size:0.76rem;color:var(--cyan);margin-bottom:0.5rem;">${esc(rec.sender)} • Epistemik ${esc(rec.epistemic_level || 'L2')}</p>

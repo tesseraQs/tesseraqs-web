@@ -8,7 +8,7 @@
       name="description"
       content="Kertas teknikal tesseraQs: Formulasi Matriks Wafq 3×3–369×369, Tensor RDWT, Dialektika Yin-Yang DFRYY, Simetri Palindromik ABCDEFGFEDCBA, Bento-Box &amp; Kriptografi Pasca-Kuantum."
     />
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content="#02040a" />
     <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/research.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <canvas id="sovereign-bg-canvas" class="sovereign-bg-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
 
     <header class="site-header">
@@ -39,38 +40,72 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <button id="cmd-palette-btn" type="button" class="icon-pill-btn" title="Palet Arahan (Ctrl+K)" aria-label="Buka Palet Arahan">⌘K</button>
+          <button id="theme-cycle-btn" type="button" class="icon-pill-btn" title="Tukar Tema Visual" aria-label="Tukar Tema Visual"><span aria-hidden="true">◈</span><span class="btn-text-desktop"> PRISM</span></button>
+          <button id="fx-toggle-btn" type="button" class="icon-pill-btn hide-sm" title="Togol Kesan Grafik" aria-label="Togol Kesan Grafik">FX: MAX</button>
           <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
-          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false" title="Tukar Bahasa BM / EN">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress-bar" class="scroll-progress-bar"></div></div>
     </header>
 
     <main id="main-content">
       <section class="hero">
-        <div class="container">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>GRAND UNIFIED RESEARCH • WAFQ • DFRYY • SYMMETRIC LOGIC</span>
+        <div class="container sub-hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>GRAND UNIFIED RESEARCH • WAFQ • DFRYY • SYMMETRIC LOGIC</span>
+            </div>
+            <h1
+              class="gradient-text"
+              data-ms="Penyelidikan Teras Matematik Kognitif &amp; Dialektika Wafq"
+              data-en="Cognitive Mathematics Research &amp; Wafq Dialectics"
+            >
+              Penyelidikan Teras Matematik Kognitif &amp; Dialektika Wafq
+            </h1>
+            <p class="lead">
+              Sintesis asas matematik dan kejuruteraan keselamatan yang memacu ekosistem tesseraQs / The Great Scribe bagi mengatasi
+              perambatan ralat linear dan kelemahan ruang latent dalam model autoregresif konvensional.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="index.html#makmal">Buka Makmal Interaktif</a>
+              <a class="btn btn-secondary" href="docs.html">API Matematik &amp; V-77</a>
+              <a class="btn btn-secondary" href="security.html">Postur Kriptografi</a>
+            </div>
           </div>
-          <h1
-            class="gradient-text"
-            data-ms="Penyelidikan Teras Matematik Kognitif &amp; Dialektika Wafq"
-            data-en="Cognitive Mathematics Research &amp; Wafq Dialectics"
-          >
-            Penyelidikan Teras Matematik Kognitif &amp; Dialektika Wafq
-          </h1>
-          <p class="lead">
-            Sintesis asas matematik dan kejuruteraan keselamatan yang memacu ekosistem tesseraQs / The Great Scribe bagi mengatasi
-            perambatan ralat linear dan kelemahan ruang latent dalam model autoregresif konvensional.
-          </p>
+
+          <aside class="viz-stage holo-card" data-reveal>
+            <div class="viz-head">
+              <span class="mono-tag cyan">VISUALISASI MATEMATIK INTERAKTIF</span>
+              <span class="mono-tag">DFRYY · WAFQ · FANO</span>
+            </div>
+            <div class="math-modes chip-group" role="group" aria-label="Pilih Mod Visualisasi Matematik" style="margin-bottom:0.65rem;">
+              <button type="button" class="chip active" data-math-mode="dfryy" aria-pressed="true">DFRYY</button>
+              <button type="button" class="chip" data-math-mode="wafq" aria-pressed="false">Wafq</button>
+              <button type="button" class="chip" data-math-mode="fano" aria-pressed="false">Fano 8D</button>
+            </div>
+            <canvas id="research-math-canvas" class="viz-canvas" aria-label="Visualisasi Matematik DFRYY, Wafq dan Fano"></canvas>
+            <p class="viz-caption">
+              Tukar mod untuk meneroka Tensor Fraktal Yin-Yang (DFRYY), Kekisi Simetri Wafq (M₉ = 369), atau Satah Fano Oktonion 8D (prototaip penyelidikan L1–L2).
+            </p>
+          </aside>
         </div>
       </section>
 
       <section>
         <div class="container">
-          <div class="grid-2">
-            <article class="card">
+          <div class="section-header" data-reveal>
+            <div>
+              <div class="section-eyebrow">01–06 • ENAM TONGGAK PENYELIDIKAN</div>
+              <h2 class="section-title">Formulasi Teras, Simetri Palindromik &amp; Postur Kriptografi Jujur</h2>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag cyan">01 • GEOMETRI TENSOR WAFQ</span>
               <h3>Formulasi Matriks Segi Empat Ajaib (3×3 – 369×369)</h3>
               <p>
@@ -87,7 +122,7 @@
               </ul>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag violet">02 • DFRYY &amp; TENSOR RDWT</span>
               <h3>Dialektika Fraktal Rekursif Yin-Yang</h3>
               <p>
@@ -104,7 +139,7 @@
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag">03 • SIMETRI PALINDROMIK &amp; BENTO-BOX</span>
               <h3>Pengesahan Dwi-Arah <code>ABCDEFGFEDCBA</code></h3>
               <p>
@@ -118,7 +153,7 @@
               </ul>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag amber">04 • PERTAHANAN CMID &amp; PASCA-KUANTUM</span>
               <h3>Skor Tiga-Paksi &amp; Kriptografi Berdaulat</h3>
               <p>
@@ -129,11 +164,11 @@
               </div>
               <p>
                 Digabungkan dengan lejar 114-lapisan simetri cermin (<code>DFRYY-114</code>), punca kepercayaan X.509 RSA-4096 (<code>ca.crt</code>),
-                tandatangan anti-replay HMAC-SHA256, serta reka bentuk pertukaran kunci pasca-kuantum PQKDF (ML-KEM / ML-DSA dalam pelan Fasa 9–10).
+                tandatangan anti-replay HMAC-SHA256, serta reka bentuk sasaran pertukaran kunci pasca-kuantum PQKDF (dalam pelan Fasa 9–10, belum diaudit L4).
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag cyan">05 • ALGEBRA HIPERKOMPLEKS 4D &amp; 8D (ALIF V4.0)</span>
               <h3>Kuaternion Hamilton 4D, Oktonion 8D &amp; WafqVPU</h3>
               <p>
@@ -150,11 +185,11 @@
               </ul>
             </article>
 
-            <article class="card">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag violet">06 • KEKISI LWE, SUMPAH LTL &amp; ANALITIK V-77</span>
               <h3>Postur Kriptografi Telus, Sumpah LTL &amp; Analitik V-77</h3>
               <ul>
-                <li><strong>Postur Kriptografi Jujur:</strong> Teras pengeluaran bergantung pada <code>Ed25519 + SHA3-256</code>, tandatangan pilihan <code>FIPS 204 ML-DSA-65</code>, serta seni bina kunci <code>ML-KEM-1024</code> / <code>ML-DSA-87</code> (QuantumAI Org). Sifer kekisi eksperimen <code>LWEMemoryCipher</code> membawa penanda pendedahan eksplisit <code>RESEARCH_LWE_NOT_FIPS</code> dan bukan piawaian FIPS pengeluaran.</li>
+                <li><strong>Postur Kriptografi Jujur (L0–L5):</strong> Kod aktif bergantung pada kriptografi klasik standard <code>Ed25519 + SHA3-256</code>, <code>RSA-4096</code> dan <code>HMAC-SHA256</code>. Rujukan pasca-kuantum (<code>ML-DSA-65</code>, <code>ML-KEM-1024</code> / <code>ML-DSA-87</code>) kekal sebagai sasaran reka bentuk pilihan Fasa 9–10 dan bukan pengesahan FIPS pengeluaran. Sifer kekisi eksperimen <code>LWEMemoryCipher</code> membawa penanda pendedahan eksplisit <code>RESEARCH_LWE_NOT_FIPS</code>.</li>
                 <li><strong>Sumpah Kedaulatan LTL (Sovereign Oath):</strong> Mengesahkan jejak pelaksanaan ejen terhadap tiga invarian Logik Temporal Linear: <code>I_sub</code> (keizinan sah pengendali), <code>I_harm</code> (skor kemudaratan <code>&le;</code> ambang), dan <code>I_tot</code> (jejak audit penuh direkodkan tanpa kelompongan).</li>
                 <li><strong>Analitik Siri Masa V-77:</strong> Penjajaran jaluran <code>Sakoe-Chiba A-DTW</code>, korelasi pangkat tak linear <code>Spearman</code>, serta pengesanan pencilan anomali berasaskan <code>MAD</code> (Median Absolute Deviation).</li>
               </ul>
@@ -166,8 +201,11 @@
 
     <footer class="site-footer">
       <div class="container">
+        <div class="callout" style="margin-bottom:1.15rem;font-size:0.86rem;">
+          <strong>Penyatuan Entiti &amp; Ketelusan L0–L5:</strong> <code>omega-sovereign-intelligence</code>, <code>tesseraQs</code>, dan <code>QuantumAI Dynamics</code> (termasuk label arkib/makmal dalaman <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). <strong>Tidak berdaftar</strong> dengan SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam. Tahap teknikal: prototaip <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>) — bukan audit pihak ketiga <code>L4</code> atau produksi <code>L5</code>. E-mel rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com">edaizisaidi@gmail.com</a> · GitHub awam diluluskan: <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp; <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+        </div>
         <div class="footer-bottom" style="padding-top:0;border-top:0;">
-          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs — Inisiatif R&amp;D Bebas (Teluk Intan, Perak, Malaysia).</div>
           <div>
             <a href="index.html">Utama</a> ·
             <a href="index.html#makmal">Makmal Wafq</a> ·
@@ -181,5 +219,6 @@
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
     <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/fx.js"></script>
   </body>
 </html>

@@ -8,7 +8,7 @@
       name="description"
       content="Rujukan interaktif OpenAPI 3.1.0 v4.0 (95 Laluan) ekosistem tesseraQs: ALIF OMEGA-SOVEREIGN v4.0 (:8000 /api/v1/*), PLASMA ASGI (:8000 /api/*), Antigravity Bridge (:8010), The Great Scribe Go (:8080), QuantumAI Organisation (:8090), OMEGA C2 (:5000), dan Attestation Mesh (tesseraqs.cloud-ip.cc)."
     />
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content="#02040a" />
     <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/docs.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <canvas id="sovereign-bg-canvas" class="sovereign-bg-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
 
     <header class="site-header">
@@ -39,47 +40,64 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <button id="cmd-palette-btn" type="button" class="icon-pill-btn" title="Palet Arahan (Ctrl+K)" aria-label="Buka Palet Arahan">⌘K</button>
+          <button id="theme-cycle-btn" type="button" class="icon-pill-btn" title="Tukar Tema Visual" aria-label="Tukar Tema Visual"><span aria-hidden="true">◈</span><span class="btn-text-desktop"> PRISM</span></button>
+          <button id="fx-toggle-btn" type="button" class="icon-pill-btn hide-sm" title="Togol Kesan Grafik" aria-label="Togol Kesan Grafik">FX: MAX</button>
           <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
-          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false" title="Tukar Bahasa BM / EN">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress-bar" class="scroll-progress-bar"></div></div>
     </header>
 
     <main id="main-content">
       <section class="hero">
-        <div class="container">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>OPENAPI 3.1.0 v4.0 (95 LALUAN) • ALIF v4.0 + PLASMA + BRIDGE + SCRIBE-GO + QUANTUMAI + C2 + ATTESTATION MESH</span>
+        <div class="container sub-hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>OPENAPI 3.1.0 v4.0 (95 LALUAN) • 7 PERKHIDMATAN BERSAMA</span>
+            </div>
+            <h1
+              class="gradient-text"
+              data-ms="Dokumentasi API Bersepadu &amp; Penjelajah OpenAPI 3.1"
+              data-en="Unified API Documentation &amp; OpenAPI 3.1 Explorer"
+            >
+              Dokumentasi API Bersepadu &amp; Penjelajah OpenAPI 3.1
+            </h1>
+            <p class="lead">
+              Rujukan penuh OpenAPI 3.1.0 v4.0 (<strong>95 Laluan</strong>) merentas <strong>ALIF OMEGA-SOVEREIGN v4.0</strong> (<code>:8000 /api/v1/*</code>),
+              <strong>PLASMA ASGI</strong> (<code>:8000 /api/*</code>), <strong>Antigravity Bridge</strong> (<code>:8010</code>),
+              <strong>The Great Scribe Go</strong> (<code>:8080</code>), <strong>QuantumAI Organisation</strong> (<code>:8090</code>),
+              <strong>OMEGA C2</strong> (<code>:5000</code>), dan <strong>Attestation Mesh</strong> (<code>tesseraqs.cloud-ip.cc</code>) bersama penguji permintaan langsung serta contoh <code>curl</code> sedia salin.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="openapi.json">Muat Turun openapi.json</a>
+              <a class="btn btn-secondary" href="#api-live-sandbox">Penguji API Langsung</a>
+              <a class="btn btn-secondary" href="portal.html">Panduan Mula Pantas</a>
+            </div>
           </div>
-          <h1
-            class="gradient-text"
-            data-ms="Dokumentasi API Bersepadu &amp; Penjelajah OpenAPI 3.1"
-            data-en="Unified API Documentation &amp; OpenAPI 3.1 Explorer"
-          >
-            Dokumentasi API Bersepadu &amp; Penjelajah OpenAPI 3.1
-          </h1>
-          <p class="lead">
-            Rujukan penuh OpenAPI 3.1.0 v4.0 (<strong>95 Laluan</strong>) merentas <strong>ALIF OMEGA-SOVEREIGN v4.0</strong> (<code>:8000 /api/v1/*</code>),
-            <strong>PLASMA ASGI</strong> (<code>:8000 /api/*</code>), <strong>Antigravity Bridge</strong> (<code>:8010</code>),
-            <strong>The Great Scribe Go</strong> (<code>:8080</code>), <strong>QuantumAI Organisation</strong> (<code>:8090</code>),
-            <strong>OMEGA C2</strong> (<code>:5000</code>), dan <strong>Attestation Mesh</strong> (<code>tesseraqs.cloud-ip.cc</code>) bersama penguji permintaan langsung serta contoh <code>curl</code> sedia salin.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="openapi.json">Muat Turun openapi.json</a>
-            <a class="btn btn-secondary" href="#api-live-sandbox">Penguji API Langsung</a>
-            <a class="btn btn-secondary" href="portal.html">Panduan Mula Pantas</a>
-          </div>
+
+          <aside class="viz-stage holo-card" data-reveal>
+            <div class="viz-head">
+              <span class="mono-tag cyan">TABURAN ORBITAL 95 ENDPOINT API</span>
+              <span class="mono-tag">OPENAPI 3.1.0</span>
+            </div>
+            <canvas id="docs-metrics-canvas" class="viz-canvas" aria-label="Taburan Orbital 95 Endpoint API"></canvas>
+            <p class="viz-caption">
+              Cincin agihan laluan OpenAPI merentas 7 kumpulan perkhidmatan tempatan dan attestasi same-origin (prototaip L1–L2).
+            </p>
+          </aside>
         </div>
       </section>
 
       <section>
         <div class="container">
-          <article id="api-live-sandbox" class="card" style="margin-bottom:1.5rem;">
+          <article id="api-live-sandbox" class="card holo-card" style="margin-bottom:1.5rem;" data-reveal>
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
               <div>
-                <span class="mono-tag cyan">LIVE API SANDBOX • PENGUJI LANGSUNG</span>
+                <span class="mono-tag cyan">LIVE API SANDBOX • PENGUJI LANGSUNG HOLOGRAFIK</span>
                 <h2 class="section-title" style="margin-top:0.35rem;font-size:1.25rem;">Uji Endpoint Ekosistem &amp; Attestation Mesh</h2>
               </div>
               <span class="mono-tag">Zero-Secret • Permintaan Atas Permintaan Operator</span>
@@ -181,8 +199,11 @@
 
     <footer class="site-footer">
       <div class="container">
+        <div class="callout" style="margin-bottom:1.15rem;font-size:0.86rem;">
+          <strong>Penyatuan Entiti &amp; Ketelusan L0–L5:</strong> <code>omega-sovereign-intelligence</code>, <code>tesseraQs</code>, dan <code>QuantumAI Dynamics</code> (termasuk label arkib/makmal dalaman <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). <strong>Tidak berdaftar</strong> dengan SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam. Tahap teknikal: prototaip <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>) — bukan audit pihak ketiga <code>L4</code> atau produksi <code>L5</code>. E-mel rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com">edaizisaidi@gmail.com</a> · GitHub awam diluluskan: <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp; <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+        </div>
         <div class="footer-bottom" style="padding-top:0;border-top:0;">
-          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs — Inisiatif R&amp;D Bebas (Teluk Intan, Perak, Malaysia).</div>
           <div>
             <a href="index.html">Utama</a> ·
             <a href="portal.html">Portal Pembangun</a> ·
@@ -196,6 +217,7 @@
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
     <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/fx.js"></script>
     <script src="js/docs.js"></script>
   </body>
 </html>

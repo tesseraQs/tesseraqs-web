@@ -8,7 +8,7 @@
       name="description"
       content="Polisi keselamatan rasmi tesseraQs: pematuhan RFC 9116 (security.txt &amp; security.json), sijil X.509 Root CA RSA-4096, bukti ZKP Teluk Intan Node, dan sekatan anti-latihan AI."
     />
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content="#02040a" />
     <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/security.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <canvas id="sovereign-bg-canvas" class="sovereign-bg-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
 
     <header class="site-header">
@@ -39,42 +40,83 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <button id="cmd-palette-btn" type="button" class="icon-pill-btn" title="Palet Arahan (Ctrl+K)" aria-label="Buka Palet Arahan">⌘K</button>
+          <button id="theme-cycle-btn" type="button" class="icon-pill-btn" title="Tukar Tema Visual" aria-label="Tukar Tema Visual"><span aria-hidden="true">◈</span><span class="btn-text-desktop"> PRISM</span></button>
+          <button id="fx-toggle-btn" type="button" class="icon-pill-btn hide-sm" title="Togol Kesan Grafik" aria-label="Togol Kesan Grafik">FX: MAX</button>
           <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
-          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false" title="Tukar Bahasa BM / EN">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress-bar" class="scroll-progress-bar"></div></div>
     </header>
 
     <main id="main-content">
       <section class="hero">
-        <div class="container">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>RFC 9116 SECURITY POLICY • ROOT CA RSA-4096 • ANTI-AI SHIELD</span>
+        <div class="container sub-hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>RFC 9116 SECURITY POLICY • ROOT CA RSA-4096 • ANTI-AI SHIELD</span>
+            </div>
+            <h1
+              class="gradient-text"
+              data-ms="Dasar Keselamatan, Pendedahan Kerentanan &amp; Attestasi"
+              data-en="Security Policy, Vulnerability Disclosure &amp; Attestation"
+            >
+              Dasar Keselamatan, Pendedahan Kerentanan &amp; Attestasi
+            </h1>
+            <p class="lead">
+              Komitmen keselamatan kejuruteraan tesseraQs merangkumi pendedahan terkoordinasi RFC 9116, perlindungan
+              anti-replay HMAC-SHA256, dasar sifar rahsia dalam repositori awam, dan pengasingan baca-sahaja bagi artifak berisiko.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href=".well-known/security.txt">Buka security.txt</a>
+              <a class="btn btn-secondary" href="attestation/security.json">security.json</a>
+              <a class="btn btn-secondary" href="ca.crt" download>Muat Turun ca.crt</a>
+            </div>
           </div>
-          <h1
-            class="gradient-text"
-            data-ms="Dasar Keselamatan, Pendedahan Kerentanan &amp; Attestasi"
-            data-en="Security Policy, Vulnerability Disclosure &amp; Attestation"
-          >
-            Dasar Keselamatan, Pendedahan Kerentanan &amp; Attestasi
-          </h1>
-          <p class="lead">
-            Komitmen keselamatan kejuruteraan tesseraQs Sovereign Labs merangkumi pendedahan terkoordinasi RFC 9116, perlindungan
-            anti-replay HMAC-SHA256, dasar sifar rahsia dalam repositori awam, dan pengasingan baca-sahaja bagi artifak berisiko.
-          </p>
+
+          <aside class="viz-stage holo-card" data-reveal>
+            <div class="viz-head">
+              <span class="mono-tag cyan">RADAR PERISAI ZERO-TRUST</span>
+              <span class="mono-tag">X.509 · HMAC · RFC 9116</span>
+            </div>
+            <canvas id="security-shield-canvas" class="viz-canvas" aria-label="Radar Perisai Zero-Trust"></canvas>
+            <p class="viz-caption">
+              Lapisan pertahanan sepusat: Root CA RSA-4096, Anti-Replay HMAC-SHA256, Pendedahan RFC 9116, dan Sekatan Pengutip AI.
+            </p>
+          </aside>
         </div>
       </section>
 
       <section>
         <div class="container">
-          <div class="grid-2">
-            <article class="card">
+          <article class="entity-monolith holo-card" style="margin-bottom:1.5rem;" data-reveal>
+            <span class="mono-tag amber">PENDEDAHAN ENTITI TUNGGAL &amp; STATUS TIDAK BERDAFTAR</span>
+            <h2 style="margin-top:0.5rem;">Penyatuan Entiti, Saluran Disahkan &amp; Kematangan L0–L5</h2>
+            <p>
+              <strong><code>omega-sovereign-intelligence</code></strong>, <strong><code>tesseraQs</code></strong>, dan
+              <strong><code>QuantumAI Dynamics</code></strong> (berserta label arkib/makmal dalaman termasuk
+              <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>,
+              <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas dan kluster
+              pembangun tunggal yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia).
+            </p>
+            <ul>
+              <li><strong>Status Perundangan:</strong> <strong>Tidak berdaftar</strong> (tiada pendaftaran SSM/ROS, tiada lesen, kelulusan, atau pendaftaran BNM/SC, dan <strong>tiada</strong> pemungutan atau pegangan deposit/dana awam).</li>
+              <li><strong>E-mel Rasmi Utama Disahkan:</strong> <a href="mailto:edaizisaidi@gmail.com"><code>edaizisaidi@gmail.com</code></a> (SPF/DKIM/DMARC lulus) — digunakan untuk semua komunikasi rasmi agensi &amp; pengendali; disertai rujukan pendedahan kerentanan RFC 9116: <code>security@tesseraqs.cloud-ip.cc</code>.</li>
+              <li><strong>Repositori GitHub Awam Diluluskan Sahaja:</strong> <a href="https://github.com/tesseraQs" rel="noopener noreferrer">https://github.com/tesseraQs</a> dan <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">https://github.com/edaizisaidi-heu</a>.</li>
+              <li><strong>Kejujuran Epistemik L0–L5:</strong> Kod semasa berada pada tahap prototaip <code>L1–L2</code> dengan ujian unit dalaman terhad (<code>L3</code>). Tiada dakwaan audit pihak ketiga bebas (<code>L4</code>) atau infrastruktur perbankan/perkakasan produksi langsung (<code>L5</code>).</li>
+            </ul>
+          </article>
+
+          <div class="bento-grid">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag">RFC 9116 • PENDEDAHAN TERKOORDINASI</span>
               <h3>Pelaporan Kerentanan Keselamatan</h3>
               <ul>
-                <li><strong>E-mel Rasmi:</strong> <code>security@tesseraqs.cloud-ip.cc</code></li>
+                <li><strong>E-mel Utama Disahkan (SPF/DKIM/DMARC):</strong> <a href="mailto:edaizisaidi@gmail.com"><code>edaizisaidi@gmail.com</code></a></li>
+                <li><strong>Rujukan RFC 9116:</strong> <code>security@tesseraqs.cloud-ip.cc</code></li>
                 <li><strong>Bahasa Pilihan:</strong> Bahasa Melayu (<code>ms</code>), English (<code>en</code>)</li>
                 <li><strong>Fail Standard:</strong> <a href=".well-known/security.txt">/.well-known/security.txt</a> &amp; <a href="attestation/security.json">/attestation/security.json</a></li>
                 <li><strong>Manifes Ekosistem:</strong> <a href="attestation/ecosystem_manifest.json">/attestation/ecosystem_manifest.json</a></li>
@@ -86,7 +128,7 @@
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag cyan">PUNCA KEPERCAYAAN &amp; ANTI-REPLAY</span>
               <h3>Sijil Root CA X.509 &amp; Pengesahan Permintaan</h3>
               <ul>
@@ -96,7 +138,7 @@
               </ul>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag violet">SEKATAN PENGUTIP LATIHAN AI</span>
               <h3>Polisi Anti-Scraping &amp; Air-Gap Web</h3>
               <p>
@@ -106,7 +148,7 @@
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag amber">VERIFIKASI FORENSIK TERUS</span>
               <h3>Ujian Pengesahan Dari Terminal</h3>
               <div class="pre-wrap">
@@ -117,7 +159,7 @@ python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc<
               </div>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag cyan">PENGERASAN ASGI ALIF V4.0</span>
               <h3>CORS Loopback Ketat, Auth Masa Malar &amp; CSP</h3>
               <ul>
@@ -127,7 +169,7 @@ python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc<
               </ul>
             </article>
 
-            <article class="card">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag violet">PAGAR BAJET ANTIGRAVITY BRIDGE</span>
               <h3>Perlindungan <code>BudgetConfig</code> &amp; Pemutus Litar Ejen</h3>
               <ul>
@@ -143,8 +185,11 @@ python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc<
 
     <footer class="site-footer">
       <div class="container">
+        <div class="callout" style="margin-bottom:1.15rem;font-size:0.86rem;">
+          <strong>Penyatuan Entiti &amp; Ketelusan L0–L5:</strong> <code>omega-sovereign-intelligence</code>, <code>tesseraQs</code>, dan <code>QuantumAI Dynamics</code> (termasuk label arkib/makmal dalaman <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). <strong>Tidak berdaftar</strong> dengan SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam. Tahap teknikal: prototaip <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>) — bukan audit pihak ketiga <code>L4</code> atau produksi <code>L5</code>. E-mel rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com">edaizisaidi@gmail.com</a> · GitHub awam diluluskan: <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp; <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+        </div>
         <div class="footer-bottom" style="padding-top:0;border-top:0;">
-          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs — Inisiatif R&amp;D Bebas (Teluk Intan, Perak, Malaysia).</div>
           <div>
             <a href="index.html">Utama</a> ·
             <a href="privacy.html">Privasi</a> ·
@@ -158,5 +203,6 @@ python3 tessera_cli.py verify-remote --target-url https://tesseraqs.cloud-ip.cc<
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
     <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/fx.js"></script>
   </body>
 </html>

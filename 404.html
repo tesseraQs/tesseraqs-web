@@ -4,12 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 Halaman Tidak Ditemui — tesseraQs Sovereign Enclave</title>
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content="#02040a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
+    <canvas id="sovereign-bg-canvas" class="sovereign-bg-canvas" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
+
     <header class="site-header">
       <div class="container nav-row">
         <a class="brand" href="/index.html">
@@ -19,27 +23,76 @@
             <span class="brand-sub">Sovereign Enclave</span>
           </span>
         </a>
-        <nav class="nav-links" aria-label="Navigasi Utama">
-          <a href="/index.html">Utama</a>
-          <a href="/portal.html">Portal Pembangun</a>
-          <a href="/docs.html">API &amp; OpenAPI</a>
-          <a href="/research.html">Penyelidikan</a>
-          <a href="/security.html">Keselamatan</a>
+        <nav id="primary-nav-links" class="nav-links" aria-label="Navigasi Utama">
+          <a href="/index.html" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="/index.html#ketersambungan" data-ms="Mesh" data-en="Mesh">Mesh</a>
+          <a href="/index.html#makmal" data-ms="Makmal" data-en="Labs">Makmal</a>
+          <a href="/portal.html" data-ms="Portal" data-en="Portal">Portal</a>
+          <a href="/docs.html" data-ms="API &amp; Docs" data-en="API &amp; Docs">API &amp; Docs</a>
+          <a href="/research.html" data-ms="Penyelidikan" data-en="Research">Penyelidikan</a>
+          <a href="/security.html" data-ms="Keselamatan" data-en="Security">Keselamatan</a>
+          <a href="/privacy.html" data-ms="Privasi" data-en="Privacy">Privasi</a>
+          <a href="/terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
+        <div class="nav-actions">
+          <button id="cmd-palette-btn" type="button" class="icon-pill-btn" title="Palet Arahan (Ctrl+K)" aria-label="Buka Palet Arahan">⌘K</button>
+          <button id="theme-cycle-btn" type="button" class="icon-pill-btn" title="Tukar Tema Visual" aria-label="Tukar Tema Visual"><span aria-hidden="true">◈</span><span class="btn-text-desktop"> PRISM</span></button>
+          <button id="fx-toggle-btn" type="button" class="icon-pill-btn hide-sm" title="Togol Kesan Grafik" aria-label="Togol Kesan Grafik">FX: MAX</button>
+          <a id="nav-mesh-badge" class="nav-conn-indicator" href="/index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false" title="Tukar Bahasa BM / EN">BM | EN</button>
+          <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+        </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress-bar" class="scroll-progress-bar"></div></div>
     </header>
-    <main class="container" style="padding:5rem 1.25rem;text-align:center;">
-      <span class="mono-tag rose">HTTP 404 • LALUAN TIDAK WUJUD</span>
-      <h1 class="gradient-text" style="font-size:clamp(2.2rem,5vw,3.5rem);">Laluan Enclave Tidak Ditemui</h1>
-      <p class="lead" style="margin:0 auto 2rem;">
-        Laluan URL yang diminta tiada pada pelayan statik <code>tesseraqs.cloud-ip.cc</code>. Sila kembali ke halaman utama atau pilih
-        destinasi di bawah.
-      </p>
-      <div class="cta-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="/index.html">Kembali ke Halaman Utama</a>
-        <a class="btn btn-secondary" href="/docs.html">Buka Dokumentasi API</a>
-        <a class="btn btn-secondary" href="/portal.html">Portal Pembangun</a>
-      </div>
+
+    <main id="main-content" class="container" style="padding:3rem 1.25rem 4rem;">
+      <section class="rift-stage holo-card" style="text-align:center;">
+        <div class="viz-head" style="justify-content:center;gap:0.65rem;flex-wrap:wrap;">
+          <span class="mono-tag rose">HTTP 404 • LALUAN TIDAK WUJUD</span>
+          <span class="mono-tag cyan">DIMENSIONAL RIFT • 4D TESSERACT</span>
+        </div>
+        <canvas id="rift-404-canvas" class="viz-canvas-tall" aria-label="Rift Dimensi 4D Tesseract"></canvas>
+        <h1
+          class="gradient-text"
+          style="font-size:clamp(2.2rem,5vw,3.5rem);margin-top:1.15rem;"
+          data-ms="Laluan Enclave Tidak Ditemui"
+          data-en="Enclave Route Not Found"
+        >
+          Laluan Enclave Tidak Ditemui
+        </h1>
+        <p class="lead" style="margin:0 auto 2rem;max-width:60ch;">
+          Laluan URL yang diminta tiada pada pelayan statik <code>tesseraqs.cloud-ip.cc</code>. Sila kembali ke halaman utama atau pilih
+          destinasi yang sah di bawah.
+        </p>
+        <div class="cta-row" style="justify-content:center;">
+          <a class="btn btn-primary" href="/">Kembali ke Halaman Utama</a>
+          <a class="btn btn-secondary" href="/docs.html">Buka Dokumentasi API</a>
+          <a class="btn btn-secondary" href="/portal.html">Portal Pembangun</a>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="callout" style="margin-bottom:1.15rem;font-size:0.86rem;">
+          <strong>Penyatuan Entiti &amp; Ketelusan L0–L5:</strong> <code>omega-sovereign-intelligence</code>, <code>tesseraQs</code>, dan <code>QuantumAI Dynamics</code> (termasuk label arkib/makmal dalaman <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). <strong>Tidak berdaftar</strong> dengan SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam. Tahap teknikal: prototaip <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>) — bukan audit pihak ketiga <code>L4</code> atau produksi <code>L5</code>. E-mel rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com">edaizisaidi@gmail.com</a> · GitHub awam diluluskan: <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp; <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+        </div>
+        <div class="footer-bottom" style="padding-top:0;border-top:0;">
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs — Inisiatif R&amp;D Bebas (Teluk Intan, Perak, Malaysia).</div>
+          <div>
+            <a href="/index.html">Utama</a> ·
+            <a href="/docs.html">API &amp; OpenAPI</a> ·
+            <a href="/portal.html">Portal Pembangun</a> ·
+            <a href="/security.html">Keselamatan</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+    <script src="/js/connectivity.js"></script>
+    <script src="/js/site.js"></script>
+    <script src="/js/fx.js"></script>
   </body>
 </html>

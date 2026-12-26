@@ -8,7 +8,7 @@
       name="description"
       content="Dasar privasi dan pengendalian data insiden tesseraQs selaras dengan PDPA 2010 [Akta 709] dan Pindaan 2024 [Akta A1727], prinsip minimum data, dan pemprosesan pelayar tempatan."
     />
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content="#02040a" />
     <link rel="canonical" href="https://tesseraqs.cloud-ip.cc/privacy.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <canvas id="sovereign-bg-canvas" class="sovereign-bg-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
 
     <header class="site-header">
@@ -39,11 +40,15 @@
           <a href="terms.html" data-ms="Tadbir Urus" data-en="Governance">Tadbir Urus</a>
         </nav>
         <div class="nav-actions">
+          <button id="cmd-palette-btn" type="button" class="icon-pill-btn" title="Palet Arahan (Ctrl+K)" aria-label="Buka Palet Arahan">⌘K</button>
+          <button id="theme-cycle-btn" type="button" class="icon-pill-btn" title="Tukar Tema Visual" aria-label="Tukar Tema Visual"><span aria-hidden="true">◈</span><span class="btn-text-desktop"> PRISM</span></button>
+          <button id="fx-toggle-btn" type="button" class="icon-pill-btn hide-sm" title="Togol Kesan Grafik" aria-label="Togol Kesan Grafik">FX: MAX</button>
           <a id="nav-mesh-badge" class="nav-conn-indicator" href="index.html#ketersambungan" title="Status Ketersambungan Ekosistem"><span class="node-dot online"></span><span class="conn-label-full">ENCLAVE</span><span>AKTIF</span></a>
-          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false">BM | EN</button>
+          <button id="lang-toggle-btn" type="button" class="lang-toggle" aria-pressed="false" title="Tukar Bahasa BM / EN">BM | EN</button>
           <button id="nav-toggle-btn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
         </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress-bar" class="scroll-progress-bar"></div></div>
     </header>
 
     <main id="main-content">
@@ -61,16 +66,42 @@
             Dasar Privasi &amp; Pengendalian Data Insiden
           </h1>
           <p class="lead">
-            Selaras dengan Akta Perlindungan Data Peribadi 2010 [Akta 709] dan Pindaan 2024 [Akta A1727], ekosistem tesseraQs
+            Selaras dengan prinsip Akta Perlindungan Data Peribadi 2010 [Akta 709] dan Pindaan 2024 [Akta A1727], ekosistem tesseraQs
             menguatkuasakan prinsip pengumpulan data minimum, pengasingan storan bukti sensitif, serta sifar penjejakan iklan.
           </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#storan-pelayar">Jadual Storan Pelayar</a>
+            <a class="btn btn-secondary" href="security.html">Dasar Keselamatan</a>
+            <a class="btn btn-secondary" href="terms.html">Tadbir Urus</a>
+          </div>
         </div>
       </section>
 
       <section>
         <div class="container">
-          <div class="grid-2">
-            <article class="card">
+          <article class="entity-monolith holo-card" style="margin-bottom:1.5rem;" data-reveal>
+            <span class="mono-tag amber">ENTITI TUNGGAL &amp; PENYELARASAN PRIVASI</span>
+            <h2 style="margin-top:0.5rem;">Pendedahan Entiti Inisiatif R&amp;D &amp; Hubungan Privasi</h2>
+            <p>
+              <strong><code>omega-sovereign-intelligence</code></strong>, <strong><code>tesseraQs</code></strong>, dan
+              <strong><code>QuantumAI Dynamics</code></strong> (berserta label arkib/makmal dalaman <em>Omega Sovereign Labs</em>,
+              <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan
+              <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> dipimpin oleh
+              <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). Inisiatif ini <strong>tidak berdaftar</strong> dengan
+              SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>Pertanyaan Privasi (Utama Disahkan):</strong> <a href="mailto:edaizisaidi@gmail.com"><code>edaizisaidi@gmail.com</code></a>
+              &nbsp;|&nbsp; <strong>Rujukan RFC 9116:</strong> <code>security@tesseraqs.cloud-ip.cc</code>
+              &nbsp;|&nbsp; <strong>GitHub Awam Diluluskan:</strong>
+              <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp;
+              <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>
+              &nbsp;|&nbsp; <strong>Status Teknikal:</strong> <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>; bukan audit <code>L4</code> atau produksi <code>L5</code>).
+            </p>
+          </article>
+
+          <div class="bento-grid">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag cyan">PRINSIP MINIMUM DATA</span>
               <h3>Pengehadan Rekod Operasi</h3>
               <p>
@@ -80,48 +111,105 @@
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card" data-tilt data-reveal>
               <span class="mono-tag rose">NOTIFIKASI PELANGGARAN DATA (S.12B)</span>
               <h3>Tempoh Masa Berkanun JPDP</h3>
               <p>
-                Sekiranya berlaku pelanggaran data peribadi yang membawa atau berkemungkinan membawa kemudaratan ketara, organisasi komited
-                untuk melapor kepada Pesuruhjaya Perlindungan Data Peribadi dalam tempoh <strong>&le; 72 jam</strong> serta memaklumkan
-                subjek data terkesan dalam tempoh <strong>&le; 7 hari</strong>, dan menyimpan daftar insiden sekurang-kurangnya 2 tahun.
+                Sekiranya berlaku pelanggaran data peribadi yang membawa atau berkemungkinan membawa kemudaratan ketara, sasaran reka bentuk
+                tadbir urus menetapkan pelaporan kepada Pesuruhjaya Perlindungan Data Peribadi dalam tempoh <strong>&le; 72 jam</strong> serta
+                pemakluman subjek data terkesan dalam tempoh <strong>&le; 7 hari</strong>, dengan daftar insiden sekurang-kurangnya 2 tahun.
               </p>
             </article>
 
-            <article class="card">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag">PEMPROSESAN PELAYAR TEMPATAN</span>
-              <h3>Makmal Interaktif &amp; Storan Pelayar Minimum</h3>
+              <h3>Makmal Interaktif &amp; Penjajaran BNM RMiT</h3>
               <p>
                 Semua input yang dimasukkan ke dalam Makmal 7-dalam-1 (Wafq, OmegaShield CMID, Penyahaktif IOC, Kalkulator Akta Siber,
                 Lejar SHA-256 &amp; BFT, Algebra Hiperkompleks 4D/8D &amp; Sumpah LTL, serta Konsol Terminal) diproses 100% di dalam memori
-                pelayar anda sendiri tanpa penghantaran ke pihak ketiga.
+                pelayar anda sendiri tanpa penghantaran kepada pihak ketiga. Prinsip minimum data, sifar penjejakan pihak ketiga, sifar CDN
+                luaran, dan kawalan storan kelayakan efemeral direka bentuk selaras dengan rangka kerja pengurusan risiko teknologi
+                <strong>BNM RMiT</strong> (<em>Risk Management in Technology</em> — rujukan reka bentuk dalaman, bukan pensijilan kawal selia).
               </p>
-              <ul>
-                <li><strong><code>localStorage</code>:</strong> Hanya menyimpan pilihan bahasa antaramuka (<code>tesseraqs_lang</code>) dan konfigurasi titik akhir nod Hab Ketersambungan Mesh (<code>tesseraqs_mesh_config_v4</code>).</li>
-                <li><strong><code>sessionStorage</code> (Efemeral):</strong> Token <code>Bearer</code> pengendali pilihan disimpan <strong>HANYA</strong> dalam <code>sessionStorage</code> (<code>tesseraqs_bearer_token</code>) — dipadam automatik apabila tab ditutup dan tidak pernah dihantar kepada pihak ketiga.</li>
-                <li><strong>Penjajaran Privasi BNM RMiT:</strong> Prinsip minimum data, sifar penjejakan pihak ketiga, dan kawalan storan kelayakan efemeral ini diselaraskan dengan rangka kerja pengurusan risiko teknologi <strong>BNM RMiT</strong> (Risk Management in Technology).</li>
-              </ul>
             </article>
 
-            <article class="card">
+            <article class="card holo-card bento-span-2" data-tilt data-reveal>
               <span class="mono-tag violet">PEGAWAI PERLINDUNGAN DATA (S.12A)</span>
               <h3>Ambang Pelantikan DPO &amp; Permintaan Akses</h3>
               <p>
                 Bagi pemprosesan berskala &gt; 20,000 subjek data atau &gt; 10,000 subjek data sensitif/biometrik, keperluan pelantikan DPO
-                s.12A dipetakan secara automatik. Sebarang pertanyaan privasi boleh dikemukakan ke <code>security@tesseraqs.cloud-ip.cc</code>.
+                s.12A dipetakan sebagai semakan logik dalam kalkulator pematuhan. Sebarang pertanyaan privasi atau permintaan akses boleh
+                dikemukakan terus ke <a href="mailto:edaizisaidi@gmail.com"><code>edaizisaidi@gmail.com</code></a> (disahkan) atau
+                <code>security@tesseraqs.cloud-ip.cc</code> (rujukan RFC 9116).
               </p>
             </article>
           </div>
+
+          <div id="storan-pelayar" class="section-header" style="margin-top:2rem;" data-reveal>
+            <div>
+              <div class="section-eyebrow">KETELUSAN STORAN PELAYAR</div>
+              <h2 class="section-title">Pendedahan Penuh Kunci <code>localStorage</code> &amp; <code>sessionStorage</code></h2>
+            </div>
+          </div>
+
+          <div class="table-wrap holo-card" data-reveal>
+            <table>
+              <thead>
+                <tr>
+                  <th>Mekanisme</th>
+                  <th>Nama Kunci</th>
+                  <th>Tujuan &amp; Kandungan</th>
+                  <th>Tempoh Hayat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="mono-tag cyan">localStorage</span></td>
+                  <td><code>tesseraqs_lang</code></td>
+                  <td>Menyimpan pilihan bahasa antaramuka pengguna (<code>ms</code> atau <code>en</code>).</td>
+                  <td>Kekal dalam pelayar tempatan sehingga dipadam pengguna.</td>
+                </tr>
+                <tr>
+                  <td><span class="mono-tag cyan">localStorage</span></td>
+                  <td><code>tesseraqs_mesh_config_v4</code></td>
+                  <td>Menyimpan konfigurasi URL titik akhir nod Hab Ketersambungan Mesh tempatan (tanpa kunci rahsia).</td>
+                  <td>Kekal dalam pelayar tempatan sehingga dipadam pengguna.</td>
+                </tr>
+                <tr>
+                  <td><span class="mono-tag cyan">localStorage</span></td>
+                  <td><code>tesseraqs_theme</code></td>
+                  <td>Menyimpan pilihan tema visual antaramuka (<code>aether</code>, <code>gold</code>, atau <code>omega</code>).</td>
+                  <td>Kekal dalam pelayar tempatan sehingga dipadam pengguna.</td>
+                </tr>
+                <tr>
+                  <td><span class="mono-tag cyan">localStorage</span></td>
+                  <td><code>tesseraqs_fx_mode</code></td>
+                  <td>Menyimpan keutamaan kesan grafik dan animasi (<code>max</code> atau <code>lite</code>).</td>
+                  <td>Kekal dalam pelayar tempatan sehingga dipadam pengguna.</td>
+                </tr>
+                <tr>
+                  <td><span class="mono-tag amber">sessionStorage</span></td>
+                  <td><code>tesseraqs_bearer_token</code></td>
+                  <td>Token <code>Bearer</code> operator pilihan untuk ujian API tempatan yang disahkan; tidak pernah dihantar ke pihak ketiga.</td>
+                  <td><strong>Efemeral</strong> — dipadam automatik apabila tab pelayar ditutup.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.86rem;margin-top:0.75rem;opacity:0.85;">
+            Portal ini menggunakan <strong>0 kuki penjejakan</strong>, <strong>0 skrip analitik luaran</strong>, dan <strong>0 CDN pihak ketiga</strong>.
+          </p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
+        <div class="callout" style="margin-bottom:1.15rem;font-size:0.86rem;">
+          <strong>Penyatuan Entiti &amp; Ketelusan L0–L5:</strong> <code>omega-sovereign-intelligence</code>, <code>tesseraQs</code>, dan <code>QuantumAI Dynamics</code> (termasuk label arkib/makmal dalaman <em>Omega Sovereign Labs</em>, <em>The Great Scribe</em>, <em>AiJadi Protocol</em>, <em>NCDC-MY</em>, <em>ALIF-OMNI-VAULT</em>, dan <em>Project Apex Dominus</em>) adalah <strong>satu inisiatif R&amp;D bebas yang sama</strong> di bawah pimpinan <strong>Aizisaidi Abdul Aziz</strong> (Teluk Intan, Perak, Malaysia). <strong>Tidak berdaftar</strong> dengan SSM/ROS, tiada lesen/kelulusan/pendaftaran BNM atau SC, dan tidak memungut deposit atau dana awam. Tahap teknikal: prototaip <code>L1–L2</code> (ujian unit dalaman terhad <code>L3</code>) — bukan audit pihak ketiga <code>L4</code> atau produksi <code>L5</code>. E-mel rasmi disahkan: <a href="mailto:edaizisaidi@gmail.com">edaizisaidi@gmail.com</a> · GitHub awam diluluskan: <a href="https://github.com/tesseraQs" rel="noopener noreferrer">github.com/tesseraQs</a> &amp; <a href="https://github.com/edaizisaidi-heu" rel="noopener noreferrer">github.com/edaizisaidi-heu</a>.
+        </div>
         <div class="footer-bottom" style="padding-top:0;border-top:0;">
-          <div>&copy; <span id="portal-year">2026</span> tesseraQs Sovereign Labs — Malaysia.</div>
+          <div>&copy; <span id="portal-year">2026</span> tesseraQs — Inisiatif R&amp;D Bebas (Teluk Intan, Perak, Malaysia).</div>
           <div>
             <a href="index.html">Utama</a> ·
             <a href="security.html">Keselamatan</a> ·
@@ -134,5 +222,6 @@
     <button id="back-to-top-btn" type="button" class="btn btn-secondary btn-sm back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
     <script src="js/connectivity.js"></script>
     <script src="js/site.js"></script>
+    <script src="js/fx.js"></script>
   </body>
 </html>

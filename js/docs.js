@@ -144,11 +144,15 @@
         return gOk && tOk;
       });
       if (countEl) countEl.textContent = `${filtered.length} / ${ENDPOINTS.length} Endpoint Utama (95 dalam openapi.json)`;
+      if (!filtered.length) {
+        listEl.innerHTML = `<article class="card holo-card" style="text-align:center;"><span class="mono-tag amber">TIADA PADANAN</span><p style="margin:0.55rem 0 0;">Tiada endpoint sepadan dengan carian atau penapis semasa. Cuba kosongkan carian atau pilih <strong>Semua</strong>.</p></article>`;
+        return;
+      }
       listEl.innerHTML = filtered
         .map((ep, idx) => {
           const curlStr = buildCurl(ep);
           return `
-          <article class="card" style="margin-bottom:0.85rem;">
+          <article class="card holo-card" style="margin-bottom:0.85rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
               <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
                 <span class="method-badge method-${ep.method.toLowerCase()}">${esc(ep.method)}</span>
