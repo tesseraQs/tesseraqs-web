@@ -407,7 +407,7 @@ header.site-header .container {
   padding: 0.34rem 0.44rem;
   border-radius: 7px;
   border: 1px solid transparent;
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
   text-decoration: none;
 }
 
@@ -629,7 +629,7 @@ header.site-header .container {
   background: var(--panel-deep);
   border: 1px solid transparent;
   text-decoration: none;
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
 }
 
 .sector-rail a:hover,
@@ -641,7 +641,10 @@ header.site-header .container {
 }
 
 .sector-rail a.active,
-.sector-rail a[aria-current="location"] {
+.sector-rail a.active:hover,
+.sector-rail a.active:focus-visible,
+.sector-rail a[aria-current="location"],
+.sector-rail a[aria-current="location"]:hover {
   color: var(--btn-primary-text);
   background: var(--accent);
   border-color: var(--accent);
@@ -889,7 +892,7 @@ header.site-header .container {
   cursor: pointer;
   text-decoration: none;
   backdrop-filter: blur(8px);
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .btn:hover {
@@ -917,7 +920,8 @@ header.site-header .container {
   box-shadow: 0 8px 26px var(--glow-primary);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus-visible {
   border-color: transparent;
   color: var(--btn-primary-text);
   box-shadow: 0 10px 32px var(--glow-primary), 0 0 18px var(--glow-secondary);
@@ -967,7 +971,7 @@ header.site-header .container {
   font-family: var(--sans);
   font-size: 0.81rem;
   font-weight: 600;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .chip:hover {
@@ -976,7 +980,9 @@ header.site-header .container {
 }
 
 .chip.active,
-.chip[aria-pressed="true"] {
+.chip.active:hover,
+.chip[aria-pressed="true"],
+.chip[aria-pressed="true"]:hover {
   border-color: var(--accent);
   color: var(--accent);
   background: rgba(148, 163, 184, 0.1);
@@ -1119,7 +1125,7 @@ h1 {
   border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--muted);
+  color: var(--text);
   font-family: var(--mono);
   font-size: 0.69rem;
   font-weight: 700;
@@ -1127,19 +1133,42 @@ h1 {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
-[data-poly-mode]:hover,
-[data-math-mode]:hover {
+.poly-modes [data-poly-mode]:not(.active):not([aria-pressed="true"]):hover,
+.math-modes [data-math-mode]:not(.active):not([aria-pressed="true"]):hover,
+.poly-modes button:not(.active):not([aria-pressed="true"]):hover,
+.math-modes button:not(.active):not([aria-pressed="true"]):hover {
   color: var(--text-strong);
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(148, 163, 184, 0.12);
+  border-color: var(--border);
 }
 
-[data-poly-mode].active,
-[data-poly-mode][aria-pressed="true"],
-[data-math-mode].active,
-[data-math-mode][aria-pressed="true"] {
+.poly-modes [data-poly-mode].active,
+.poly-modes [data-poly-mode].active:hover,
+.poly-modes [data-poly-mode].active:focus-visible,
+.poly-modes [data-poly-mode][aria-pressed="true"],
+.poly-modes [data-poly-mode][aria-pressed="true"]:hover,
+.poly-modes [data-poly-mode][aria-pressed="true"]:focus-visible,
+.poly-modes .poly-btn.active,
+.poly-modes .poly-btn.active:hover,
+.poly-modes button.active,
+.poly-modes button.active:hover,
+.poly-modes button[aria-pressed="true"],
+.poly-modes button[aria-pressed="true"]:hover,
+.math-modes [data-math-mode].active,
+.math-modes [data-math-mode].active:hover,
+.math-modes [data-math-mode].active:focus-visible,
+.math-modes [data-math-mode][aria-pressed="true"],
+.math-modes [data-math-mode][aria-pressed="true"]:hover,
+.math-modes [data-math-mode][aria-pressed="true"]:focus-visible,
+.math-modes .math-btn.active,
+.math-modes .math-btn.active:hover,
+.math-modes button.active,
+.math-modes button.active:hover,
+.math-modes button[aria-pressed="true"],
+.math-modes button[aria-pressed="true"]:hover {
   color: var(--btn-primary-text);
   background: var(--accent);
   border-color: var(--accent);
@@ -1912,7 +1941,7 @@ pre {
   font-size: 0.83rem;
   font-weight: 650;
   cursor: pointer;
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .lab-tab:hover {
@@ -1921,7 +1950,8 @@ pre {
   border-color: var(--border);
 }
 
-.lab-tab[aria-selected="true"] {
+.lab-tab[aria-selected="true"],
+.lab-tab[aria-selected="true"]:hover {
   color: var(--accent);
   background: rgba(148, 163, 184, 0.1);
   border-color: var(--border-accent);
@@ -2608,6 +2638,10 @@ dialog.modal::backdrop {
 
 .rift-stage .viz-canvas-tall {
   height: 310px;
+}
+
+.rift-stage p code {
+  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------
